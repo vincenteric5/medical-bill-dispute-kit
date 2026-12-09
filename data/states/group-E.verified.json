@@ -1,0 +1,499 @@
+[
+ {
+  "state": "SC",
+  "name": "South Carolina",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "No South Carolina law found that limits ground ambulance balance billing. The federal No Surprises Act does not cover ground ambulance, so an out-of-network ambulance may bill you the difference.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No South Carolina law found requiring hospitals to give free or discounted care at a set income level. Nonprofit hospitals still must have a federal financial assistance policy; ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No South Carolina law found that bans reporting medical debt to credit bureaus. A 2025 bill (H.4149) was introduced but not found to have passed.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "pending",
+   "summary": "Not yet in force. Starting January 1, 2027, hospitals, surgery centers and other licensed facilities that ask you to pay must give you an electronic itemized bill, and a paper copy if you ask. You can still request one later even if you waived it.",
+   "cite": "S.C. Code 44-7-327 (Act 253 of 2026)",
+   "url": "https://www.scstatehouse.gov/sess126_2025-2026/bills/4069.htm",
+   "confidence": "verified",
+   "effective": "2027-01-01"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No South Carolina law found that adds a waiting period, interest cap, or charity screening step specific to medical debt.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "South Carolina Department of Insurance, Office of Consumer Services",
+   "url": "https://doi.sc.gov/8/Consumers",
+   "phone": "803-737-6180 or 800-768-3467"
+  }
+ },
+ {
+  "state": "SD",
+  "name": "South Dakota",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "No South Dakota law limits ground ambulance balance billing. A 2026 bill (SB 211) to ban it failed in the Senate on February 24, 2026.",
+   "cite": "SB 211 (2026), failed",
+   "url": "https://sdlegislature.gov/Session/Bill/27221",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No South Dakota law found requiring hospitals to give free or discounted care at a set income level. Nonprofit hospitals still must have a federal financial assistance policy; ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No South Dakota law found that bans reporting medical debt to credit bureaus. A 2025 bill to ban it was not found to have passed.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "No South Dakota statute found giving patients a right to an itemized bill. Ask the hospital for one anyway; most will provide it.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No South Dakota law found that limits medical debt collection. A 2025 bill (HB 1210) to require an itemized statement before collections was deferred and did not pass.",
+   "cite": "HB 1210 (2025), deferred",
+   "url": "https://sdlegislature.gov/Session/Bill/26171",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "South Dakota Division of Insurance",
+   "url": "https://dlr.sd.gov/insurance/doi_complaint.aspx",
+   "phone": "605-773-3563"
+  }
+ },
+ {
+  "state": "TN",
+  "name": "Tennessee",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "No Tennessee law limits ground ambulance balance billing. A 2026 bill (HB 1061) passed the House, but its Senate companion failed in committee on April 7, 2026.",
+   "cite": "HB 1061 / SB 1376 (2026), not enacted",
+   "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=HB1061&GA=114",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No Tennessee law found requiring hospitals to give free or discounted care at a set income level. Nonprofit hospitals still must have a federal financial assistance policy; ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No Tennessee law found that bans reporting medical debt to credit bureaus. A bill (SB 402) was introduced but not found to have passed.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "Secondary sources say Tenn. Code 68-11-220 lets you ask in writing, within one year of discharge, for a detailed hospital bill, due within 30 days. We could not confirm the current official text.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No Tennessee law found that adds a waiting period, interest cap, or charity screening step specific to medical debt.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Tennessee Department of Commerce and Insurance, Consumer Insurance Services",
+   "url": "https://www.tn.gov/commerce/insurance/consumer-resources/file-a-complaint.html",
+   "phone": "615-741-2218 or 800-342-4029"
+  }
+ },
+ {
+  "state": "TX",
+  "name": "Texas",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "If your state-regulated HMO or insurance plan, or a Texas state employee or teacher plan, covers the ride, an out-of-network ground ambulance cannot bill you more than your normal copay, coinsurance and deductible. Expires September 1, 2027. Does not reach self-funded employer plans.",
+   "cite": "Tex. Ins. Code 1271.159 (HMOs) and 1301.166 (insurers), extended to Sept. 1, 2027 by SB 916 (2025)",
+   "url": "https://statutes.capitol.texas.gov/Docs/IN/htm/IN.1271.htm#1271.159",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "partial",
+   "threshold": "no patient income threshold in state law; each hospital sets its own",
+   "summary": "Nonprofit hospitals must spend a set amount on charity and indigent care (one option is at least 4% of net patient revenue), but Texas law does not set an income level that guarantees you free care. Ask for the hospital policy.",
+   "cite": "Tex. Health & Safety Code 311.043, 311.045",
+   "url": "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.311.htm#311.045",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "Texas had a narrow law keeping some out-of-network medical bills off credit reports, but a federal court ruled it preempted by federal credit law and blocked its enforcement on August 10, 2026.",
+   "cite": "Tex. Bus. & Com. Code 20.05(a)(5); CDIA v. Texas, No. 1:19-cv-876 (W.D. Tex.)",
+   "url": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2026/09/CDIA_2026.08.10_ORDER-ON-MOTION-FOR-SUMMARY-JUDGMENT.pdf",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "required",
+   "summary": "A provider asking you to pay must send an itemized bill with plain-language descriptions, no later than 30 days after your insurer makes final payment. You can request another copy later.",
+   "cite": "Tex. Health & Safety Code 185.002",
+   "url": "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.185.htm#185.002",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "A health care provider may not pursue debt collection against you until it has sent the required itemized bill.",
+   "cite": "Tex. Health & Safety Code 185.002(e)",
+   "url": "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.185.htm#185.002",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Texas Department of Insurance",
+   "url": "https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint.html",
+   "phone": "800-252-3439"
+  }
+ },
+ {
+  "state": "UT",
+  "name": "Utah",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "Ground ambulance providers may not balance bill insured patients, and the state caps base and mileage rates for everyone. Your health plan must accept the state rate and pay the ambulance directly, even out of network. Self-funded employer plans may not be bound.",
+   "cite": "Utah Code 53-2d-503(7); 31A-22-627.1",
+   "url": "https://le.utah.gov/xcode/Title53/Chapter2D/C53-2d-S503_2026050620260701.html",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No Utah law found requiring hospitals to give free or discounted care at a set income level. Nonprofit hospitals still must have a federal financial assistance policy; ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "partial",
+   "summary": "Before a provider reports your past-due bill to a credit bureau or uses a collection agency, it must notify you by mail, email or text, giving at least 45 days to pay (60 days if you are 65 or older on Medicare). Hospitals following federal 501(r) rules are exempt.",
+   "cite": "Utah Code 31A-26-313",
+   "url": "https://le.utah.gov/xcode/Title31A/Chapter26/C31A-26-S313_2019051420190514.html",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "No Utah statute found giving patients a right to an itemized bill. Ask the provider for one anyway.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "A provider must send you a written notice of the amount owed and wait at least 45 days (60 for Medicare patients 65 and older) before credit reporting or using a collection agency. Hospitals following federal 501(r) rules are exempt.",
+   "cite": "Utah Code 31A-26-313",
+   "url": "https://le.utah.gov/xcode/Title31A/Chapter26/C31A-26-S313_2019051420190514.html",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Utah Insurance Department, Health and Life Division",
+   "url": "https://insurance.utah.gov/complaints/",
+   "phone": "801-957-9280 or 800-439-3805"
+  }
+ },
+ {
+  "state": "VT",
+  "name": "Vermont",
+  "ground_ambulance": {
+   "status": "unknown",
+   "summary": "Vermont law requires your insurer to pay the ambulance directly for emergency care (24 V.S.A. 2689), but we did not find a statute that bans ground ambulance balance billing.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "free under 250% FPL; at least 40% off from 250% to 400% FPL; bills capped at 20% of income up to 600% FPL",
+   "summary": "Hospitals, their outpatient clinics and surgery centers must give free care to Vermonters at or below 250% of poverty and at least 40% off up to 400%. Insured patients get the same help on out-of-pocket costs.",
+   "cite": "18 V.S.A. 9481, 9482",
+   "url": "https://legislature.vermont.gov/statutes/section/18/221/09482",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Hospitals, surgery centers and medical debt collectors may not report any medical debt to credit bureaus. Since July 1, 2025, credit bureaus also may not keep medical debt in your file. Similar laws face federal preemption challenges.",
+   "cite": "18 V.S.A. 9485; 9 V.S.A. 2466d (Act 21 of 2025)",
+   "url": "https://legislature.vermont.gov/statutes/section/18/221/09485",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Hospital patients have a right to an itemized, detailed and understandable explanation of charges, no matter who pays. No deadline is set.",
+   "cite": "18 V.S.A. 1852(a)(12)",
+   "url": "https://legislature.vermont.gov/statutes/section/18/042/01852",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Before billing you, hospitals, their clinics and surgery centers must check your coverage and screen you for financial help. If you qualify for help, payment plans cannot exceed 5% of your gross monthly household income, and no interest may be charged.",
+   "cite": "18 V.S.A. 9483",
+   "url": "https://legislature.vermont.gov/statutes/section/18/221/09483",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Vermont Department of Financial Regulation, Insurance Division",
+   "url": "https://dfr.vermont.gov/insurance",
+   "phone": "802-828-3302 or 800-964-1784"
+  }
+ },
+ {
+  "state": "VA",
+  "name": "Virginia",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "Virginia surprise billing law does not name ground ambulances, and a 2026 bill (SB 593) to add them did not pass. The federal No Surprises Act does not cover ground ambulance.",
+   "cite": "Va. Code 38.2-3445.01",
+   "url": "https://law.lis.virginia.gov/vacode/title38.2/chapter34/section38.2-3445.01/",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "partial",
+   "threshold": "no income threshold in state law; hospital policy sets it",
+   "summary": "Every hospital must screen uninsured patients for Medicaid or its financial assistance and offer eligible patients a no-fee payment plan based on ability to pay. State law does not set an income level for free care.",
+   "cite": "Va. Code 32.1-137.010",
+   "url": "https://law.lis.virginia.gov/vacode/title32.1/chapter5/section32.1-137.010/",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Hospitals, licensed health professionals, ambulance agencies and medical debt collectors may not report medical debt to credit bureaus. Similar laws face federal preemption challenges.",
+   "cite": "Va. Code 59.1-444.4",
+   "url": "https://law.lis.virginia.gov/vacode/title59.1/chapter55/section59.1-444.4/",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Licensed health care providers must give you an itemized statement of charges when you ask, even if they billed your insurer. Services under an HMO plan are excluded. No deadline is set.",
+   "cite": "Va. Code 54.1-2404",
+   "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter24/section54.1-2404/",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Large facilities cannot charge interest or late fees until 90 days after the final bill, capped at 3% a year. No harsh collection steps for 120 days, with 30 days notice. No arrest, home foreclosure, or garnishing wages of people eligible for assistance.",
+   "cite": "Va. Code 59.1-612; 32.1-137.010(E)",
+   "url": "https://law.lis.virginia.gov/vacode/title59.1/section59.1-612/",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Virginia State Corporation Commission, Bureau of Insurance",
+   "url": "https://www.scc.virginia.gov/consumers/insurance/file-an-insurance-complaint/",
+   "phone": "877-310-6560"
+  }
+ },
+ {
+  "state": "WA",
+  "name": "Washington",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "For plans issued or renewed since January 1, 2025, an out-of-network ground ambulance cannot balance bill you for covered emergency rides or transfers between facilities; you pay only in-network cost sharing. Applies to state-regulated plans, and to self-funded employer plans only if they opt in.",
+   "cite": "RCW 48.49.200",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=48.49.200",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "large systems: free under 300% FPL, discounted to 400% FPL; other hospitals: free under 200% FPL, discounted to 300% FPL",
+   "summary": "All hospitals must give charity care. Large hospital systems: free at or below 300% of poverty, 75% or 50% off up to 400%. Other hospitals: free at or below 200%, discounts up to 300%.",
+   "cite": "RCW 70.170.060(5)",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.170.060",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Hospitals, physician groups, providers and collection agencies may not report medical debt to credit bureaus. A medical debt reported in violation is void and cannot be collected. Similar laws face federal preemption challenges.",
+   "cite": "RCW 70.54.475; RCW 70.41.400; RCW 19.16.250(28)",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.54.475",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "A collection agency collecting medical debt must tell you that you can ask for a free itemized statement, and must stop collecting until it sends one.",
+   "cite": "RCW 19.16.250(28)",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.16.250",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals must check your charity care eligibility before collecting. Collection agencies must tell you about charity care, cannot collect while your charity application or appeal is pending, and must pause until they send a requested itemized statement.",
+   "cite": "RCW 70.170.060(10); RCW 19.16.250(28), (29)",
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70.170.060",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Washington Office of the Insurance Commissioner",
+   "url": "https://www.insurance.wa.gov/file-complaint-or-check-your-complaint-status",
+   "phone": "800-562-6900"
+  }
+ },
+ {
+  "state": "WV",
+  "name": "West Virginia",
+  "ground_ambulance": {
+   "status": "pending",
+   "summary": "Not yet in force. For state-regulated plans issued on or after January 1, 2027, an out-of-network ground ambulance may collect only your normal cost sharing; your insurer pays up to 200% of Medicare. Does not reach self-funded employer plans.",
+   "cite": "W. Va. Code 33-15-24, 33-16-20, 33-24-46, 33-25-23, 33-25A-37 (SB 645, 2026)",
+   "url": "https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/sb645%20enr.htm",
+   "confidence": "verified",
+   "effective": "2027-01-01"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No West Virginia law found requiring hospitals to give free or discounted care at a set income level. Nonprofit hospitals still must have a federal financial assistance policy; ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No West Virginia law found that bans reporting medical debt to credit bureaus.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Licensed hospitals must give you, on request and at no cost, one itemized statement describing each service or medication charged, for inpatient or outpatient care. No deadline is set.",
+   "cite": "W. Va. Code 16B-3-9",
+   "url": "https://code.wvlegislature.gov/16B-3-9/",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No West Virginia law found that adds a waiting period, interest cap, or charity screening step specific to medical debt.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "West Virginia Offices of the Insurance Commissioner, Consumer Services",
+   "url": "https://www.wvinsurance.gov/Consumer_Services",
+   "phone": "888-879-9842"
+  }
+ },
+ {
+  "state": "WI",
+  "name": "Wisconsin",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "No Wisconsin law limits ground ambulance balance billing. A 2025 bill (AB 720) failed to pass on March 23, 2026.",
+   "cite": "AB 720 (2025-26), failed",
+   "url": "https://docs.legis.wisconsin.gov/2025/proposals/ab720",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No Wisconsin law found requiring hospitals to give free or discounted care at a set income level. Nonprofit hospitals still must have a federal financial assistance policy; ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No Wisconsin law found that bans reporting medical debt to credit bureaus.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "No Wisconsin statute found giving patients a right to an itemized hospital bill. The state consumer agency advises asking for one.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No Wisconsin law found limiting medical debt collection. A 2025 bill (AB 353) restricting hospital debt collection failed to pass on March 23, 2026.",
+   "cite": "AB 353 (2025-26), failed",
+   "url": "https://docs.legis.wisconsin.gov/2025/proposals/ab353",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Wisconsin Office of the Commissioner of Insurance",
+   "url": "https://oci.wi.gov/Pages/Consumers/Filing-a-Complaint.aspx",
+   "phone": "800-236-8517 or 608-266-0103"
+  }
+ },
+ {
+  "state": "WY",
+  "name": "Wyoming",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "No Wyoming law found that limits ground ambulance balance billing. A 2026 bill (SF 4) dealt with Medicaid ambulance rates, not balance billing.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No Wyoming law found requiring hospitals to give free or discounted care at a set income level. Nonprofit hospitals still must have a federal financial assistance policy; ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No Wyoming law found that bans reporting medical debt to credit bureaus.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "No Wyoming statute found giving patients a general right to an itemized hospital bill. Ask the hospital for one anyway.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No Wyoming law found that adds a waiting period, interest cap, or charity screening step specific to medical debt.",
+   "cite": "",
+   "url": "",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Wyoming Department of Insurance",
+   "url": "https://doi.wyo.gov/consumers/information",
+   "phone": "307-777-7401"
+  }
+ }
+]

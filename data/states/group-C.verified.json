@@ -1,0 +1,448 @@
+[
+  {
+    "state": "MD",
+    "name": "Maryland",
+    "ground_ambulance": {
+      "status": "partial",
+      "summary": "If your state-regulated plan pays a county, city or volunteer ambulance service (or a company under contract with one) directly, that service cannot bill you beyond your copay, coinsurance and deductible. Other private ambulance companies and self-funded employer plans are not covered.",
+      "cite": "Md. Code, Insurance 15-138",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gin/15-138.pdf",
+      "confidence": "verified"
+    },
+    "charity_care": {
+      "status": "mandate",
+      "threshold": "Free at or below 200% FPL; reduced cost above 200% FPL (75% off to 250%, 60% off to 300%); reduced cost up to 500% FPL with medical debt over 25% of income",
+      "summary": "Every Maryland acute care and chronic care hospital must give free care if your family income is at or below 200% of the poverty level, and discounts above that. You have 240 days after your first bill to apply.",
+      "cite": "Md. Code, Health-General 19-214.1",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/ghg/19-214.1.pdf",
+      "confidence": "verified"
+    },
+    "credit_reporting": {
+      "status": "ban",
+      "summary": "Since October 1, 2025, credit bureaus may not include medical debt on your report, lenders may not use it to judge your credit, and hospitals may not report it. Federal regulators have argued federal credit law overrides state bans like this, so it could be challenged.",
+      "cite": "Md. Code, Commercial Law 14-1213; Health-General 19-214.2",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gcl/14-1213.pdf",
+      "confidence": "verified"
+    },
+    "itemized_bill": {
+      "status": "on_request",
+      "summary": "Within 30 days after discharge the hospital must send a summary bill. You can ask for a fully itemized bill within 1 year, and the hospital must send it within 30 days of your request. It cannot demand final payment until it does.",
+      "cite": "Md. Code, Health-General 19-350",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/ghg/19-350.pdf",
+      "confidence": "verified"
+    },
+    "collections_limits": {
+      "status": "yes",
+      "summary": "Hospitals cannot sue for 240 days after the first bill, cannot sue over $500 or less, cannot charge interest before a judgment if you qualify for aid, and cannot put a lien on or force sale of your home. No wage garnishment if you qualify for aid.",
+      "cite": "Md. Code, Health-General 19-214.2",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/ghg/19-214.2.pdf",
+      "confidence": "verified"
+    },
+    "complaint": {
+      "agency": "Maryland Insurance Administration (surprise bills, insurers); Attorney General Health Education and Advocacy Unit (hospital and provider bills, 410-528-1840)",
+      "url": "https://insurance.maryland.gov/Consumer/Pages/FileAComplaint.aspx",
+      "phone": "800-492-6116"
+    }
+  },
+  {
+    "state": "MA",
+    "name": "Massachusetts",
+    "ground_ambulance": {
+      "status": "none",
+      "summary": "Massachusetts has no law yet that stops out-of-network ambulance balance bills. A bill (H.5042) is pending in the House and the Division of Insurance is studying default rates, but neither is in effect.",
+      "cite": "H.5042 (194th General Court), pending",
+      "url": "https://malegislature.gov/Bills/194/H5042",
+      "confidence": "likely"
+    },
+    "charity_care": {
+      "status": "mandate",
+      "threshold": "Health Safety Net covers uninsured and underinsured residents up to 300% FPL; no deductible at or below 150% FPL, an annual deductible from 150% to 300% FPL",
+      "summary": "Through the state Health Safety Net, acute hospitals and community health centers must not bill eligible low-income patients for covered services beyond copays and deductibles. Apply through MassHealth or the hospital.",
+      "cite": "101 CMR 613.04 and 613.08(3)",
+      "url": "https://www.mass.gov/regulations/101-CMR-61300-health-safety-net-eligible-services",
+      "confidence": "verified"
+    },
+    "credit_reporting": {
+      "status": "none",
+      "summary": "No ban is in effect yet. The Department of Public Health proposed a rule (105 CMR 95.00) in June 2026 to stop licensed providers from reporting medical debt, but it was not final when we checked.",
+      "cite": "Proposed 105 CMR 95.00",
+      "url": "https://www.mass.gov/info-details/medical-debt-reporting-requirements-for-health-care-facilities-and-providers-licensed-by-the-department-of-public-health",
+      "confidence": "likely"
+    },
+    "itemized_bill": {
+      "status": "on_request",
+      "summary": "Patients at Massachusetts hospitals and other licensed facilities have the right, on request, to a copy of the itemized bill sent to their insurer. The law sets no deadline.",
+      "cite": "M.G.L. c. 111, s. 70E",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXVI/Chapter111/Section70E",
+      "confidence": "verified"
+    },
+    "collections_limits": {
+      "status": "yes",
+      "summary": "Providers paid by the Health Safety Net cannot take collection action against eligible low-income patients except for copays and deductibles, and must offer interest-free payment plans of at least one year.",
+      "cite": "101 CMR 613.08(1)(g) and (3)",
+      "url": "https://www.mass.gov/regulations/101-CMR-61300-health-safety-net-eligible-services",
+      "confidence": "verified"
+    },
+    "complaint": {
+      "agency": "Massachusetts Division of Insurance, Consumer Services Unit",
+      "url": "https://www.mass.gov/how-to/filing-an-insurance-complaint",
+      "phone": "617-521-7794"
+    }
+  },
+  {
+    "state": "MI",
+    "name": "Michigan",
+    "ground_ambulance": {
+      "status": "none",
+      "summary": "The state insurance department says Michigan's surprise billing law does not apply to ground ambulance services.",
+      "cite": "DIFS publication FIS-PUB 8540",
+      "url": "https://www.michigan.gov/difs/-/media/Project/Websites/difs/Publication/Health/FIS-PUB_8540.pdf",
+      "confidence": "likely"
+    },
+    "charity_care": {
+      "status": "none",
+      "summary": "Michigan does not require hospitals to give free or discounted care at a set income level. A hospital financial assistance bill (SB 449) passed the Senate in 2026 but was still pending in the House when we checked.",
+      "cite": "SB 449 of 2025, pending",
+      "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0449",
+      "confidence": "likely"
+    },
+    "credit_reporting": {
+      "status": "none",
+      "summary": "No ban is in effect. HB 6073, which would keep medical debt off credit reports, passed the House in June 2026 but had not passed the Senate when we checked.",
+      "cite": "HB 6073 of 2026, pending",
+      "url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-HB-6073",
+      "confidence": "likely"
+    },
+    "itemized_bill": {
+      "status": "on_request",
+      "summary": "Patients at licensed Michigan health facilities have the right to receive and examine an explanation of their bill, whoever pays it. The law sets no deadline.",
+      "cite": "MCL 333.20201(2)(i)",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-333-20201",
+      "confidence": "verified"
+    },
+    "collections_limits": {
+      "status": "none",
+      "summary": "We found no Michigan law that adds a waiting period, interest cap or other special limit on medical debt collection. Pending bills (SB 449 to 451) would add limits.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "complaint": {
+      "agency": "Michigan Department of Insurance and Financial Services (DIFS)",
+      "url": "https://www.michigan.gov/difs/consumers/complaint",
+      "phone": "877-999-6442"
+    }
+  },
+  {
+    "state": "MN",
+    "name": "Minnesota",
+    "ground_ambulance": {
+      "status": "none",
+      "summary": "The Minnesota Department of Health says current law does not include balance billing protections for ground ambulance bills.",
+      "cite": "MDH No Surprises Act FAQ",
+      "url": "https://www.health.mn.gov/facilities/insurance/managedcare/faq/nosurprisesact.html",
+      "confidence": "likely"
+    },
+    "charity_care": {
+      "status": "partial",
+      "threshold": "No state income threshold; each hospital sets its own charity care policy",
+      "summary": "Hospitals must screen uninsured patients for charity care and public coverage, help them apply, and post their charity care policy. The state does not set who qualifies.",
+      "cite": "Minn. Stat. 144.587",
+      "url": "https://www.revisor.mn.gov/statutes/cite/144.587",
+      "confidence": "verified"
+    },
+    "credit_reporting": {
+      "status": "ban",
+      "summary": "Hospitals, providers and debt collectors may not report medical debt to credit bureaus, and credit bureaus may not include it in reports. Federal regulators have argued federal credit law overrides state bans like this, so it could be challenged.",
+      "cite": "Minn. Stat. 332C.03",
+      "url": "https://www.revisor.mn.gov/statutes/2025/cite/332C/full",
+      "confidence": "verified"
+    },
+    "itemized_bill": {
+      "status": "required",
+      "summary": "Every hospital must send discharged patients a free itemized list of charges within 30 calendar days, in plain words, not just billing codes. It does not apply to Medicare, Medical Assistance, MinnesotaCare or self-insured employer plans.",
+      "cite": "Minn. Stat. 144.591",
+      "url": "https://www.revisor.mn.gov/statutes/cite/144.591",
+      "confidence": "verified"
+    },
+    "collections_limits": {
+      "status": "yes",
+      "summary": "Hospitals cannot send uninsured patients to collections or set up payment plans until they screen for charity care. Providers cannot refuse needed care over old medical debt, though they may require a payment plan. If you win a medical debt lawsuit, the collector pays your lawyer fees.",
+      "cite": "Minn. Stat. 144.587; 62J.807; 332C.04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/144.587",
+      "confidence": "verified"
+    },
+    "complaint": {
+      "agency": "Minnesota Department of Commerce (insurance complaints); Minnesota Department of Health for HMO plans",
+      "url": "https://mn.gov/commerce/consumers/file-a-complaint/",
+      "phone": "651-539-1600 or 800-657-3602"
+    }
+  },
+  {
+    "state": "MS",
+    "name": "Mississippi",
+    "ground_ambulance": {
+      "status": "protected",
+      "summary": "For state-regulated insurance, the insurer must pay an out-of-network ambulance at least the local government rate, or else the greater of 325% of Medicare or the ambulance's full charge. You owe only your copay, coinsurance and deductible. Ends June 30, 2028. Self-funded employer plans are not covered.",
+      "cite": "Miss. Code 83-9-373 (HB 1489, 2024, section 2)",
+      "url": "https://billstatus.ls.state.ms.us/documents/2024/html/HB/1400-1499/HB1489SG.htm",
+      "confidence": "verified"
+    },
+    "charity_care": {
+      "status": "none",
+      "summary": "We found no Mississippi law requiring hospitals to give free or discounted care at a set income level.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "credit_reporting": {
+      "status": "none",
+      "summary": "We found no Mississippi law limiting medical debt on credit reports.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "itemized_bill": {
+      "status": "unknown",
+      "summary": "We could not confirm whether Mississippi law gives patients a right to an itemized hospital bill. You can still ask for one.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "collections_limits": {
+      "status": "none",
+      "summary": "We found no Mississippi law adding special limits on medical debt collection, interest, liens or garnishment.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "complaint": {
+      "agency": "Mississippi Insurance Department, Consumer Services Division",
+      "url": "https://www.mid.ms.gov/mississippi-insurance-department/consumers/filing-an-online-complaint/",
+      "phone": "800-562-2957 or 601-359-2453"
+    }
+  },
+  {
+    "state": "MO",
+    "name": "Missouri",
+    "ground_ambulance": {
+      "status": "none",
+      "summary": "We found no Missouri law that stops out-of-network ground ambulance balance bills.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "charity_care": {
+      "status": "none",
+      "summary": "We found no Missouri law requiring hospitals to give free or discounted care at a set income level.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "credit_reporting": {
+      "status": "none",
+      "summary": "We found no Missouri law limiting medical debt on credit reports.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "itemized_bill": {
+      "status": "unknown",
+      "summary": "We could not confirm a Missouri law giving patients a right to an itemized bill. You can still ask for one.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "collections_limits": {
+      "status": "none",
+      "summary": "We found no Missouri law adding special limits on medical debt collection, interest, liens or garnishment.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "complaint": {
+      "agency": "Missouri Department of Commerce and Insurance, Consumer Affairs",
+      "url": "https://insurance.mo.gov/consumers/complaints/index.php",
+      "phone": "800-726-7390"
+    }
+  },
+  {
+    "state": "MT",
+    "name": "Montana",
+    "ground_ambulance": {
+      "status": "none",
+      "summary": "We found no Montana law stopping ground ambulance balance bills. A 2025 bill (HB 758) to do this died.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "charity_care": {
+      "status": "none",
+      "threshold": "None set by state",
+      "summary": "Nonprofit hospitals must have a financial assistance policy that meets federal standards, but Montana sets no income level for free or discounted care.",
+      "cite": "Mont. Code Ann. 50-5-121",
+      "url": "https://mca.legmt.gov/bills/mca/title_0500/chapter_0050/part_0010/section_0210/0500-0050-0010-0210.html",
+      "confidence": "likely"
+    },
+    "credit_reporting": {
+      "status": "partial",
+      "summary": "Only for ambulance bills: an ambulance service may not report you to a credit bureau for an unpaid balance after your insurer has paid, or if you are uninsured, paid toward it and filed a complaint with the Attorney General.",
+      "cite": "Mont. Code Ann. 30-14-2602",
+      "url": "https://mca.legmt.gov/bills/mca/title_0300/chapter_0140/part_0260/section_0020/0300-0140-0260-0020.html",
+      "confidence": "verified"
+    },
+    "itemized_bill": {
+      "status": "unknown",
+      "summary": "We could not confirm a Montana law giving patients a right to an itemized bill. You can still ask for one.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "collections_limits": {
+      "status": "none",
+      "summary": "We found no Montana law adding special limits on medical debt collection. A 2025 bill (HB 273) to limit collections died.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "complaint": {
+      "agency": "Montana Commissioner of Securities and Insurance (CSI)",
+      "url": "https://csimt.gov/insurance-complaints-fraud/",
+      "phone": "800-332-6148 or 406-444-2040"
+    }
+  },
+  {
+    "state": "NE",
+    "name": "Nebraska",
+    "ground_ambulance": {
+      "status": "none",
+      "summary": "We found no Nebraska law stopping ground ambulance balance bills. Nebraska's surprise billing law covers emergency care at facilities.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "charity_care": {
+      "status": "none",
+      "summary": "We found no Nebraska law requiring hospitals to give free or discounted care at a set income level. The state does run a Medical Debt Relief program that buys and cancels some debt.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "credit_reporting": {
+      "status": "none",
+      "summary": "We found no Nebraska law limiting medical debt on credit reports.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "itemized_bill": {
+      "status": "unknown",
+      "summary": "We could not confirm a Nebraska law giving patients a right to an itemized bill. You can still ask for one.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "collections_limits": {
+      "status": "none",
+      "summary": "We found no Nebraska law adding special limits on medical debt collection. A 2026 bill (LB 779) with an interest cap was set aside.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "complaint": {
+      "agency": "Nebraska Department of Insurance, Consumer Affairs",
+      "url": "https://doi.nebraska.gov/",
+      "phone": "877-564-7323 (in state) or 402-471-2201"
+    }
+  },
+  {
+    "state": "NV",
+    "name": "Nevada",
+    "ground_ambulance": {
+      "status": "none",
+      "summary": "The Nevada Division of Insurance says the federal surprise billing law does not cover ground ambulance, so you may owe these charges. We found no state law that fills the gap.",
+      "cite": "Nevada DOI Balance Billing FAQs",
+      "url": "https://doi.nv.gov/Consumers/Health_and_Accident_Insurance/Balance_Billing_FAQs",
+      "confidence": "likely"
+    },
+    "charity_care": {
+      "status": "partial",
+      "threshold": "No FPL threshold; at least 30% off for uninsured inpatients at major hospitals",
+      "summary": "Major hospitals must cut at least 30% off the bill for uninsured inpatients not eligible for public programs who arrange payment within 30 days. Hospitals must also give free inpatient care to county-qualified indigent patients up to a set share of revenue.",
+      "cite": "NRS 439B.260; NRS 439B.320",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-439B.html",
+      "confidence": "verified"
+    },
+    "credit_reporting": {
+      "status": "partial",
+      "summary": "A collection agency must wait 60 days after mailing you notice before any collection, and cannot report the debt to a credit bureau during that time. A 2025 full ban (AB 204) was vetoed.",
+      "cite": "NRS 649.366; NRS 649.367",
+      "url": "https://www.leg.state.nv.us/Division/Legal/Lawlibrary/NRS/NRS-649.html",
+      "confidence": "verified"
+    },
+    "itemized_bill": {
+      "status": "required",
+      "summary": "Before trying to collect, a provider must give you an easy-to-read itemized statement with billing codes. It must send an itemized receipt within 30 days of any payment, or it cannot collect. Small physician group practices are exempt.",
+      "cite": "NRS 439B.2841",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-439B.html",
+      "confidence": "verified"
+    },
+    "collections_limits": {
+      "status": "yes",
+      "summary": "Collectors must mail notice 60 days before collecting, cannot file a regular lawsuit over medical debt below the justice court limit (small claims is allowed), and cannot charge collection or attorney fees above 5%. If a provider skips the itemized bill rules, an Attorney General claim pauses collection.",
+      "cite": "NRS 649.366 to 649.368; NRS 439B.2841",
+      "url": "https://www.leg.state.nv.us/Division/Legal/Lawlibrary/NRS/NRS-649.html",
+      "confidence": "verified"
+    },
+    "complaint": {
+      "agency": "Nevada Division of Insurance (insurers); Governor's Office for Consumer Health Assistance (hospital bills, 888-333-1597)",
+      "url": "https://doi.nv.gov/Consumers/File-A-Complaint/",
+      "phone": ""
+    }
+  },
+  {
+    "state": "NH",
+    "name": "New Hampshire",
+    "ground_ambulance": {
+      "status": "protected",
+      "summary": "Since January 1, 2026, ground ambulances cannot bill you beyond your plan's cost sharing, for emergency rides and medically necessary transfers. Insurers pay the higher of their out-of-network rate or Medicare. Scheduled transfers with signed consent are excluded. Self-funded employer plans may not be covered.",
+      "cite": "RSA 358-T:5; RSA 420-J:22",
+      "url": "https://gc.nh.gov/rsa/html/XXXI/358-T/358-T-mrg.htm",
+      "confidence": "verified"
+    },
+    "charity_care": {
+      "status": "partial",
+      "threshold": "No income threshold; uninsured (self-pay) patients pay no more than the amount generally billed to insured patients",
+      "summary": "Hospitals must accept from uninsured patients no more than they generally get from insured patients for the same service, and must tell you this before care and on the bill. No state income level for free care.",
+      "cite": "RSA 151:12-b",
+      "url": "https://gc.nh.gov/rsa/html/XI/151/151-12-b.htm",
+      "confidence": "verified"
+    },
+    "credit_reporting": {
+      "status": "none",
+      "summary": "We found no New Hampshire law limiting medical debt on credit reports.",
+      "cite": "",
+      "url": "",
+      "confidence": "unknown"
+    },
+    "itemized_bill": {
+      "status": "on_request",
+      "summary": "When insurance pays, the provider must send you an itemized statement within 30 days of service, or a bill that says an itemized bill is free on request.",
+      "cite": "RSA 151:12-a",
+      "url": "https://gc.nh.gov/rsa/html/XI/151/151-12-a.htm",
+      "confidence": "verified"
+    },
+    "collections_limits": {
+      "status": "yes",
+      "summary": "Since January 1, 2026, if a creditor tries to seize your home over unpaid medical bills from a terminal or catastrophic illness or injury, you can protect its full market value as your homestead. Other medical debt gets the normal homestead limit.",
+      "cite": "RSA 480:1, IV",
+      "url": "https://gc.nh.gov/rsa/html/XLIX/480/480-1.htm",
+      "confidence": "verified"
+    },
+    "complaint": {
+      "agency": "New Hampshire Insurance Department, Consumer Services",
+      "url": "https://insurance.nh.gov/consumers/filing-complaint",
+      "phone": "800-852-3416 or 603-271-2261"
+    }
+  }
+]

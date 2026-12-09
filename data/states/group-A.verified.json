@@ -1,0 +1,456 @@
+[
+ {
+  "state": "AL",
+  "name": "Alabama",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "Since October 1, 2026, if you have a state-regulated plan, any ambulance company may bill you only your in-network cost share (copay, deductible, coinsurance), even out of network. Medicaid and self-funded employer plans are not covered. Law ends June 1, 2029.",
+   "cite": "Ala. Act 2026-349 (SB269), Sections 2, 3 and 6",
+   "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/SB269-enr.pdf",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none found",
+   "summary": "We found no Alabama law requiring hospitals to give free or discounted care by income. Nonprofit hospitals still must follow federal financial assistance rules.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "We found no Alabama law limiting medical debt on credit reports.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "Secondary sources point to Ala. Code 22-21-7, which may let you request an itemized hospital statement in writing. We could not read the official text, so this is unconfirmed. Ask the hospital in writing anyway.",
+   "cite": "Ala. Code 22-21-7 (unconfirmed)",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "We found no Alabama law that delays or limits medical debt collection beyond general debt collection rules.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "complaint": {
+   "agency": "Alabama Department of Insurance, Consumer Services",
+   "url": "https://www.aldoi.gov/Consumers/FileComplaint.aspx",
+   "phone": "334-241-4141"
+  }
+ },
+ {
+  "state": "AK",
+  "name": "Alaska",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "We found no Alaska law limiting ground ambulance balance billing. Federal surprise billing law covers air ambulance only.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none found",
+   "summary": "We found no Alaska law requiring hospitals to give free or discounted care by income.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "We found no Alaska law limiting medical debt on credit reports.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "itemized_bill": {
+   "status": "none",
+   "summary": "We found no Alaska right to an itemized bill. Alaska law does let you ask for a good faith cost estimate before nonemergency care, due within 10 business days (AS 18.23.400(g)).",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "We found no Alaska law that delays or limits medical debt collection beyond general debt collection rules.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "complaint": {
+   "agency": "Alaska Division of Insurance, Consumer Services",
+   "url": "https://www.commerce.alaska.gov/web/portals/11/pub/Consumers/complaint-form.pdf",
+   "phone": "907-269-7900"
+  }
+ },
+ {
+  "state": "AZ",
+  "name": "Arizona",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "Arizona has no ground ambulance balance billing ban. The state does set the rates ambulance companies may charge, so you can check your bill against the approved rate.",
+   "cite": "A.R.S. 36-2239",
+   "url": "https://azleg.gov/ars/36/02239.htm",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none found",
+   "summary": "We found no Arizona law requiring hospitals to give free or discounted care by income.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "We found no Arizona law limiting medical debt on credit reports.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "itemized_bill": {
+   "status": "none",
+   "summary": "We found no Arizona law giving patients a right to an itemized bill. Hospitals must post or provide direct-pay prices for common services (A.R.S. 36-437).",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Interest on medical debt, including court judgments, is capped at 3% a year, or lower if the one-year Treasury rate was lower when you were first billed. This covers hospitals, clinics, doctors and ambulances.",
+   "cite": "A.R.S. 44-1201(A)(1)",
+   "url": "https://www.azleg.gov/ars/44/01201.htm",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Arizona Department of Insurance and Financial Institutions, Consumer Services",
+   "url": "https://difi.az.gov/faq/where-can-consumers-turn-help-or-file-complaint",
+   "phone": ""
+  }
+ },
+ {
+  "state": "AR",
+  "name": "Arkansas",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "If your plan is state-regulated, the insurer must pay the ambulance 250% of the Medicare rural rate, and the ambulance cannot bill you beyond your copay, deductible or coinsurance. Self-funded employer plans, state and local government employee plans, and Medicaid are not covered.",
+   "cite": "Ark. Code 23-99-1705 (Act 578 of 2023, amended by Act 836 of 2025)",
+   "url": "https://arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2F&file=578.pdf&ddBienniumSession=2023%2F2023R",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none found",
+   "summary": "We found no Arkansas law requiring hospitals to give free or discounted care by income.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "We found no Arkansas law limiting medical debt on credit reports.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "Secondary sources point to Ark. Code 20-9-307, which reportedly requires hospitals to give an itemized statement on request and tell you of that right at discharge. We could not read the official text, so this is unconfirmed.",
+   "cite": "Ark. Code 20-9-307 (unconfirmed)",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "We found no Arkansas law that delays or limits medical debt collection beyond general debt collection rules.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "complaint": {
+   "agency": "Arkansas Insurance Department, Consumer Services Division",
+   "url": "https://insurance.arkansas.gov/consumer-assistance/consumer-services/",
+   "phone": "501-371-2640 or 800-852-5494"
+  }
+ },
+ {
+  "state": "CA",
+  "name": "California",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "If your plan is a state-regulated health plan, an out-of-network ground ambulance can only charge you your in-network cost share. No credit reporting and no lawsuit for 12 months, and no wage garnishment or liens on your home. Self-funded employer plans are not covered.",
+   "cite": "Cal. Health & Safety Code 1371.56",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=1371.56",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "charity care or discount for uninsured or high-medical-cost patients at or below 400% FPL",
+   "summary": "Every hospital must offer charity care or discounted payment to uninsured patients, or those with high medical costs, at or below 400% FPL. Discounted patients pay no more than the higher of what Medicare or Medi-Cal would pay. Rural hospitals may set lower limits.",
+   "cite": "Cal. Health & Safety Code 127405",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=127405",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "No one may report medical debt to a credit bureau, and a debt knowingly reported becomes void. Federal regulators argue federal credit law may override state bans; that question is unsettled in court.",
+   "cite": "Cal. Civil Code 1785.27",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1785.27",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "We found no California statute giving a general right to an itemized bill. Before sending you to collections, a hospital must tell you how to get an itemized bill.",
+   "cite": "Cal. Health & Safety Code 127425(e)(3)",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=127425",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals and collectors cannot sue you or report you to credit bureaus until 180 days after the first bill. If you qualify for charity care or discounts, no wage garnishment without a court hearing and no liens on your property. Payment plans for eligible patients must be interest free.",
+   "cite": "Cal. Health & Safety Code 127425",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=127425",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "California Department of Managed Health Care, Help Center",
+   "url": "https://www.dmhc.ca.gov/FileaComplaint.aspx",
+   "phone": "888-466-2219"
+  }
+ },
+ {
+  "state": "CO",
+  "name": "Colorado",
+  "ground_ambulance": {
+   "status": "partial",
+   "summary": "If your plan is state-regulated, a private ground ambulance cannot charge you more than your in-network cost share. Fire department and government ambulances are not covered, nor are self-funded employer plans.",
+   "cite": "C.R.S. 10-16-704(5.5); DOI Regulation 4-2-66",
+   "url": "https://doi.colorado.gov/insurance-products/health-insurance/health-insurance-initiatives/out-of-network-health-care",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "discounted, capped bills at or below 250% FPL",
+   "summary": "Hospital Discounted Care: at or below 250% FPL, hospital and hospital doctor bills are capped, monthly payments are limited to a share of income, and the bill is paid in full after 36 payments. Uninsured patients must be screened. Covers general hospitals, their outpatient sites and freestanding ERs.",
+   "cite": "C.R.S. 25.5-3-501 to 25.5-3-506 (HB 21-1198)",
+   "url": "https://leg.colorado.gov/sites/default/files/2021a_1198_signed.pdf",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Credit bureaus may not include medical debt on credit reports, except for loans above the federal conforming loan limit. The ban is set to end July 1, 2028 unless extended. Federal regulators argue federal credit law may override state bans; that is unsettled.",
+   "cite": "C.R.S. 5-18-109 (HB 23-1126)",
+   "url": "https://leg.colorado.gov/sites/default/files/2023a_1126_signed.pdf",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "We found no general Colorado right to an itemized bill. Before sending a hospital bill to collections, the hospital must give you a plain language explanation of the services and fees billed.",
+   "cite": "C.R.S. 25.5-3-506(1)(c)",
+   "url": "https://leg.colorado.gov/sites/default/files/2021a_1198_signed.pdf",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "For hospital bills, no lawsuit, lien, garnishment or bank seizure until 182 days after care, plus 30 days written notice. Hospitals must screen you for discounts first. Foreclosing on your home for a hospital debt is banned.",
+   "cite": "C.R.S. 6-20-203; 25.5-3-506",
+   "url": "https://leg.colorado.gov/sites/default/files/2021a_1198_signed.pdf",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Colorado Division of Insurance",
+   "url": "https://doi.colorado.gov/for-consumers/file-a-complaint",
+   "phone": "303-894-7490 or 800-930-3745"
+  }
+ },
+ {
+  "state": "CT",
+  "name": "Connecticut",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "State-regulated plans must cover medically necessary ambulance trips and pay the ambulance directly, up to the state-set rate. We found no law barring the ambulance from billing you the balance.",
+   "cite": "Conn. Gen. Stat. 38a-498, 38a-525",
+   "url": "https://www.cga.ct.gov/current/pub/chap_700c.htm",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "partial",
+   "threshold": "uninsured at or below 250% FPL pay no more than cost",
+   "summary": "If you are uninsured, at or below 250% FPL, and denied Medicaid, a hospital cannot collect more than its cost of care. Hospitals cannot send you to collections without first checking hospital free bed fund eligibility.",
+   "cite": "Conn. Gen. Stat. 19a-673, 19a-673b",
+   "url": "https://www.cga.ct.gov/current/pub/chap_368z.htm",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Since July 1, 2024, hospitals, their affiliated providers, and collectors they hire cannot report you to a credit bureau. Federal regulators argue federal credit law may override state bans; that is unsettled.",
+   "cite": "Conn. Gen. Stat. 19a-673b(c)(1)",
+   "url": "https://www.cga.ct.gov/current/pub/chap_368z.htm",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Any patient may ask a hospital for a detailed line-item bill. Self-pay patients must get an itemized bill within 30 days of asking.",
+   "cite": "Conn. Gen. Stat. 19a-681(c), 19a-509(b)",
+   "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals and their collectors cannot foreclose on your home, or garnish your wages if you qualify for a free bed fund. Interest on hospital debt in lawsuits is capped at 5% a year.",
+   "cite": "Conn. Gen. Stat. 19a-673b(c); 37-3a",
+   "url": "https://www.cga.ct.gov/current/pub/chap_368z.htm",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Connecticut Office of the Healthcare Advocate",
+   "url": "https://portal.ct.gov/oha/contact-oha",
+   "phone": "866-466-4446"
+  }
+ },
+ {
+  "state": "DE",
+  "name": "Delaware",
+  "ground_ambulance": {
+   "status": "unknown",
+   "summary": "Delaware bars out-of-network providers from balance billing in some network plans, but volunteer fire companies and certified EMS agencies are exempt. We could not confirm how this applies to your ambulance bill.",
+   "cite": "18 Del. C. 3348, 3367",
+   "url": "https://delcode.delaware.gov/title18/c033/sc01/index.html",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "pending",
+   "threshold": "free at or below 300% FPL; 75% off to 350%; 50% off to 400%",
+   "summary": "Not yet in force. Starting January 1, 2027, hospitals and their doctors must give Delaware residents free care at or below 300% FPL, 75% off to 350%, 50% off to 400%, plus a hardship discount. Excludes psychiatric, rehab and long-term acute hospitals.",
+   "cite": "16 Del. C. 9962",
+   "url": "https://delcode.delaware.gov/title16/c099/sc07/index.html",
+   "confidence": "verified",
+   "effective": "2027-01-01"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "No one may report medical debt to a credit bureau, and credit bureaus may not include it. Federal regulators argue federal credit law may override state bans; that is unsettled.",
+   "cite": "6 Del. C. 2507J",
+   "url": "https://delcode.delaware.gov/title6/c025j/index.html",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "none",
+   "summary": "We found no Delaware law giving patients a right to an itemized bill.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "No interest or late fees on medical debt. Large hospitals and collectors must offer payment plans capped at 5% of income on debts of $500 or more. No wage garnishment or foreclosure. Other legal action must wait 120 days after the first bill plus 30 days notice.",
+   "cite": "6 Del. C. 2504J, 2505J",
+   "url": "https://delcode.delaware.gov/title6/c025j/index.html",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Delaware Department of Insurance, Consumer Services",
+   "url": "https://insurance.delaware.gov/services/consumerhp/",
+   "phone": "800-282-8611 or 302-674-7310"
+  }
+ },
+ {
+  "state": "DC",
+  "name": "District of Columbia",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "We found no District of Columbia law limiting ground ambulance balance billing.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "pending",
+   "threshold": "free at or below 200% FPL; discounts up to 500% FPL",
+   "summary": "Not yet in force. A 2026 law requires hospitals to give free care at or below 200% FPL and discounts up to 500% FPL, but the DC Code says it waits on budget funding. Ask the hospital for its financial assistance policy anyway.",
+   "cite": "D.C. Code 44-425(g) (D.C. Law 26-172)",
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/44-425",
+   "confidence": "verified",
+   "effective": "unknown"
+  },
+  "credit_reporting": {
+   "status": "pending",
+   "summary": "Not yet in force. A 2026 law bars providers and collectors from reporting medical debt to credit bureaus, but the DC Code says it waits on budget funding.",
+   "cite": "D.C. Code 28-3814(dd)(6) (D.C. Law 26-172)",
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-3814",
+   "confidence": "verified",
+   "effective": "unknown"
+  },
+  "itemized_bill": {
+   "status": "none",
+   "summary": "We found no District of Columbia law giving patients a right to an itemized bill.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "pending",
+   "summary": "Not yet in force. A 2026 law adds no collection for 180 days after the first bill, 90 days notice, a 3% interest cap, no liens on your home, and no wage garnishment under 500% FPL, but the DC Code says it waits on budget funding.",
+   "cite": "D.C. Code 28-3814(dd) (D.C. Law 26-172)",
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-3814",
+   "confidence": "verified",
+   "effective": "unknown"
+  },
+  "complaint": {
+   "agency": "DC Department of Insurance, Securities and Banking",
+   "url": "https://disb.dc.gov/service/file-complaint",
+   "phone": "202-727-8000"
+  }
+ },
+ {
+  "state": "FL",
+  "name": "Florida",
+  "ground_ambulance": {
+   "status": "partial",
+   "summary": "If you are in a Florida HMO and the HMO is liable for the trip, no provider, including an ambulance, may bill you for it. Florida has no ground ambulance protection for other insurance plans or self-funded employer plans.",
+   "cite": "Fla. Stat. 641.3154",
+   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0641/Sections/0641.3154.html",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "Florida does not set an income level for free or discounted hospital care. Hospitals must post their financial assistance and charity care policies on their websites and in cost estimates.",
+   "cite": "Fla. Stat. 395.301(1)",
+   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.301.html",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "partial",
+   "summary": "Hospitals and surgery centers cannot report you to credit bureaus until they screen you for financial assistance, send an itemized bill, bill your insurer, and give 30 days notice. HMO members cannot be reported for bills the HMO owes.",
+   "cite": "Fla. Stat. 395.3011; 641.3154(4)",
+   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.3011.html",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "After discharge, a hospital must give you a plain language itemized bill on request within 7 days of discharge or your request, whichever is later. Billing questions must be answered within 7 business days.",
+   "cite": "Fla. Stat. 395.301(1)(e), (5)",
+   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.301.html",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals cannot sue, place liens, garnish wages or sell your debt until they screen you for assistance, send an itemized bill, bill insurance, and give 30 days notice, or while you dispute or keep up a payment plan. Suits must be filed within 3 years of referral to collections.",
+   "cite": "Fla. Stat. 395.3011; 95.11(4)",
+   "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0395/Sections/0395.3011.html",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Florida Department of Financial Services, Division of Consumer Services",
+   "url": "https://www.myfloridacfo.com/division/consumers/needourhelp",
+   "phone": "877-693-5236"
+  }
+ }
+]

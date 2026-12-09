@@ -1,0 +1,452 @@
+[
+ {
+  "state": "NJ",
+  "name": "New Jersey",
+  "ground_ambulance": {
+   "status": "unknown",
+   "summary": "We could not confirm that New Jersey's out-of-network law covers ground ambulance bills. It protects emergency and urgent care, but the state does not say ambulances are included. Self-funded employer plans are outside state law unless they opt in.",
+   "cite": "P.L.2018, c.32 (N.J.S.A. 26:2SS)",
+   "url": "https://www.nj.gov/dobi/division_consumers/insurance/outofnetwork.html",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "free at or under 200% FPL; you pay 20% to 80% of charges from 200% to 300% FPL; assets under $7,500 (individual) or $15,000 (family)",
+   "summary": "New Jersey hospital charity care is free if your family income is at or under 200% of the poverty level, and reduced from 200% to 300%. Asset limits apply. If you qualify, the hospital may not bill you or send you to collections for the covered amount.",
+   "cite": "N.J.A.C. 10:52-11.8, 11.10, 11.14",
+   "url": "https://www.nj.gov/health/hcf/documents/charitycare/02-27-26-charity-care-section.pdf",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "For care on or after July 22, 2024, providers and collectors may not report your medical debt to credit bureaus, and any reported portion is void. Bureaus may not list paid medical debt or debt under $500. Federal preemption of state bans is disputed.",
+   "cite": "P.L.2024, c.48, secs. 3 and 7",
+   "url": "https://pub.njleg.gov/Bills/2024/PL24/48_.HTM",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "New Jersey hospital patients have the right to a copy of the hospital charges, an itemized bill if requested, and an explanation, plus the right to appeal charges. No deadline is stated.",
+   "cite": "N.J.A.C. 8:43G-4.1",
+   "url": "https://www.nj.gov/health/healthcarequality/patients-families/patient-your-rights/index.shtml",
+   "confidence": "likely"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "No collection actions until 120 days after the first bill, after offering a payment plan, and with 30 days notice. Interest is capped at 3%. No wage garnishment if income is under 600% FPL. Collection and lawsuits pause while an insurance appeal is pending.",
+   "cite": "P.L.2024, c.48, secs. 4, 5, 6",
+   "url": "https://pub.njleg.gov/Bills/2024/PL24/48_.HTM",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "New Jersey Department of Banking and Insurance, Consumer Inquiry and Response Center",
+   "url": "https://www.nj.gov/dobi/consumer.htm",
+   "phone": "1-800-446-7467"
+  }
+ },
+ {
+  "state": "NM",
+  "name": "New Mexico",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "New Mexico's surprise billing law expressly leaves out ambulance transportation, so it does not protect you from a ground ambulance balance bill. We found no later law adding that protection.",
+   "cite": "NMSA 59A-57A-3 (Laws 2019, SB 337, definitions of emergency care and surprise bill)",
+   "url": "https://www.nmlegis.gov/Sessions/19%20Regular/final/SB0337.pdf",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "partial",
+   "threshold": "no collection actions at or under 200% FPL; no set free-care percentage",
+   "summary": "New Mexico does not set a free-care income level for hospitals. If your household income is at or under 200% of the federal poverty level, though, providers may not pursue your medical bills through collection actions. Facilities must also offer to screen uninsured patients for their financial assistance.",
+   "cite": "NMSA 57-32-2, 57-32-3, 57-32-4 (Laws 2021, SB 71)",
+   "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "We found no New Mexico law that bans reporting medical debt to credit bureaus. The 2021 Patients' Debt Collection Protection Act does not list credit reporting among the collection actions it bans.",
+   "cite": "NMSA 57-32-2(A) (Laws 2021, SB 71)",
+   "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "required",
+   "summary": "Every bill from a facility, provider or medical creditor must give a plain-language description of the date, amount and nature of all charges. Debt collectors must offer you this information, and need to provide it no more than once every 30 days.",
+   "cite": "NMSA 57-32-6 (Laws 2021, SB 71, sec. 6)",
+   "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Facilities must offer to screen you for insurance and aid before billing for emergency or needed care. If your income is at or under 200% FPL, no one may sell your debt, sue you, place a lien, seize your bank account or garnish your wages.",
+   "cite": "NMSA 57-32-2, 57-32-3, 57-32-4 (Laws 2021, SB 71)",
+   "url": "https://www.nmlegis.gov/Sessions/21%20Regular/final/SB0071.pdf",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "New Mexico Office of Superintendent of Insurance (health insurance and surprise bills); the Attorney General enforces the Patients' Debt Collection Protection Act",
+   "url": "https://www.osi.state.nm.us/en/complaints/",
+   "phone": "855-427-5674"
+  }
+ },
+ {
+  "state": "NY",
+  "name": "New York",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "If your state-regulated plan covers emergency ambulance care, the plan pays the ambulance directly. The ambulance may only bill you your copay, coinsurance or deductible. Covers emergency pre-hospital transport, not hospital-to-hospital transfers. No fixed rate: the plan pays a usual and customary charge. Self-funded employer plans are not covered.",
+   "cite": "N.Y. Ins. Law 3216(i)(24)",
+   "url": "https://www.nysenate.gov/legislation/laws/ISC/3216",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "free under 200% FPL; sliding scale discounts from 200% to 400% FPL",
+   "summary": "New York general hospitals must waive all charges for uninsured or underinsured patients under 200% of the poverty level. Between 200% and 400%, they must offer capped discounts. Immigration status cannot be used to deny aid. Patients under 400% are presumed eligible.",
+   "cite": "N.Y. Pub. Health Law 2807-k(9-a)",
+   "url": "https://www.nysenate.gov/legislation/laws/PBH/2807-K",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Credit bureaus may not report or keep medical debt on your New York credit report, no matter when you incurred it. Federal preemption of this kind of state ban is being contested.",
+   "cite": "N.Y. Gen. Bus. Law 380-j(a)(3), (f)(1)(viii)",
+   "url": "https://www.nysenate.gov/legislation/laws/GBS/380-J",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "New York's hospital Patients' Bill of Rights says you can get an itemized bill and an explanation of all charges. No deadline is stated.",
+   "cite": "N.Y. Pub. Health Law 2803(1)(g); 10 NYCRR 405.7",
+   "url": "https://healthweb-back.health.ny.gov/publications/1500/",
+   "confidence": "likely"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals must wait 180 days and check you for financial aid before suing or using collections. They may not sue patients under 400% FPL. Interest is capped at 2%. No liens or foreclosure on your home and no wage garnishment. Suits must be filed within 3 years.",
+   "cite": "N.Y. Pub. Health Law 2807-k(9-a)(d),(h),(l); CPLR 213-d, 5201(b), 5231(b)(iv)",
+   "url": "https://www.nysenate.gov/legislation/laws/PBH/2807-K",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "New York State Department of Financial Services",
+   "url": "https://www.dfs.ny.gov/complaint",
+   "phone": "(800) 342-3736"
+  }
+ },
+ {
+  "state": "NC",
+  "name": "North Carolina",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "We found no North Carolina law that stops ground ambulance balance bills. A bill to protect patients (H 489) passed the House in 2025 but has sat in a Senate committee since May 2025.",
+   "cite": "H 489 (2025), not enacted",
+   "url": "https://www.ncleg.gov/BillLookUp/2025/H489",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "partial",
+   "threshold": "100% discount up to about $62,000 for a family of four (about 200% FPL); most discount and billing rules apply at or under 300% FPL",
+   "summary": "Not a statute: all 99 acute care hospitals joined a state Medicaid-funded program requiring automatic discounts for patients at or under 300% of the poverty level, insured or not. People on SNAP, WIC or Medicaid, or who are homeless, qualify automatically.",
+   "cite": "NC Medical Debt Relief Incentive Program (NCDHHS, HASP conditions)",
+   "url": "https://www.ncdhhs.gov/medicaldebt",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "partial",
+   "summary": "Not a statute: hospitals in the state program agreed not to report medical debt to credit bureaus. Since July 1, 2025, their medical debt should not hurt your credit. Other providers and collectors are not covered.",
+   "cite": "NC Medical Debt Relief Incentive Program (NCDHHS)",
+   "url": "https://www.ncdhhs.gov/medicaldebt",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Hospitals must give you an itemized list of charges free on request, and any bill that is not itemized must tell you of that right. You can ask up to three years after discharge, or as long as they say you owe.",
+   "cite": "N.C.G.S. 131E-91(a)",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_131E/GS_131E-91.html",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals may not send your bill to collections while a charity care application is pending, must give 30 days written notice first, and collectors need the hospital's written OK to sue. Hospital judgment liens cannot attach to your main home in most cases.",
+   "cite": "N.C.G.S. 131E-91(d)",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_131E/GS_131E-91.html",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "North Carolina Department of Insurance, Consumer Services Division",
+   "url": "https://www.ncdoi.gov/consumers/request-assistance-or-file-complaint",
+   "phone": "855-408-1212"
+  }
+ },
+ {
+  "state": "ND",
+  "name": "North Dakota",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "A licensed ground ambulance may bill you only your in-network cost share (deductible, copay, coinsurance). This covers emergency and medically necessary non-emergency rides. State-regulated insurers must pay the lesser of 250% of Medicare or billed charges. Whether self-funded employer plans are covered is unclear.",
+   "cite": "N.D. HB 1322 (2025), new sections in NDCC ch. 23-27 and 26.1-47",
+   "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0744-06000.pdf",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "unknown",
+   "threshold": "unknown",
+   "summary": "We found no North Dakota law requiring hospitals to give free or discounted care below an income level, but we could not confirm this from a primary source.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "unknown",
+   "summary": "We found no North Dakota law limiting credit reporting of medical debt, but we could not confirm this from a primary source.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "With your signed authorization, a provider must give you copies of your medical records and related medical bills. The fee is capped (for paper, $20 for the first 25 pages). The law sets no deadline and does not say the bill must be itemized.",
+   "cite": "NDCC 23-12-14(2)",
+   "url": "https://ndlegis.gov/cencode/t23c12.pdf",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "unknown",
+   "summary": "We found no North Dakota law delaying or limiting medical debt collection, lawsuits, interest or garnishment, but we could not confirm this from a primary source.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "complaint": {
+   "agency": "North Dakota Insurance Department",
+   "url": "https://www.insurance.nd.gov/consumers/complaints",
+   "phone": "701-328-2440"
+  }
+ },
+ {
+  "state": "OH",
+  "name": "Ohio",
+  "ground_ambulance": {
+   "status": "partial",
+   "summary": "For emergency ambulance rides in Ohio, an out-of-network ambulance cannot bill you more than your in-network share. The insurer pays at least the highest of three set amounts, with no fixed cap on the rate. Non-emergency rides and self-funded employer plans are not covered.",
+   "cite": "Ohio Rev. Code 3902.51(A)(1)(c), (C)(3), (D)",
+   "url": "https://codes.ohio.gov/ohio-revised-code/section-3902.51",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "free basic hospital care at or below 100% FPL (Ohio residents not on Medicaid)",
+   "summary": "Hospitals in Ohio's Hospital Care Assurance Program must give free basic, medically necessary hospital care to Ohio residents earning at or below the federal poverty line who are not on Medicaid. You must apply. State law sets no discount above 100% FPL.",
+   "cite": "Ohio Admin. Code 5160-2-17; Ohio Rev. Code ch. 5168",
+   "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5160-2-17",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "Ohio has no law keeping medical debt off credit reports. A bill to ban it (HB 257, the Ohio Medical Debt Fairness Act) is still in a House committee and has not passed.",
+   "cite": "HB 257 (136th General Assembly), pending",
+   "url": "https://www.legislature.ohio.gov/legislation/136/hb257",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "We could not find an Ohio law giving patients a right to an itemized hospital bill. Ohio's price transparency law (Rev. Code 3727.31 to 3727.40) requires public price lists, not a bill itemized for you. Ask the hospital for an itemized bill anyway.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "We found no Ohio law that delays medical debt collection or limits interest or wage garnishment specifically for medical debt. HB 257, which would cap interest at 3% and ban garnishment for medical debt, has not passed.",
+   "cite": "HB 257 (136th General Assembly), pending",
+   "url": "https://www.legislature.ohio.gov/legislation/136/hb257",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Ohio Department of Insurance, Consumer Services (email consumer.complaint@insurance.ohio.gov)",
+   "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Consumer/Surprise%20Billing/no_surprise_billing_2022_v4.pdf",
+   "phone": "1-800-686-1526"
+  }
+ },
+ {
+  "state": "OK",
+  "name": "Oklahoma",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "If your plan covers the ride, an out-of-network ground ambulance cannot bill you beyond your in-network copay, coinsurance and deductible, for any covered ground ride. Insurers pay the local government rate or up to 325% of Medicare. Private self-funded employer plans are generally not covered; government self-insured plans are.",
+   "cite": "36 O.S. 6050.1 to 6050.3 (HB 2872, 2024, amended by SB 1067, 2025)",
+   "url": "https://www.oklegislature.gov/cf_pdf/2025-26 ENR/SB/SB1067 ENR.PDF",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "unknown",
+   "threshold": "",
+   "summary": "We could not find an Oklahoma law requiring hospitals to give free or discounted care. Nonprofit hospitals must still follow their own federal financial assistance policy, so ask for it.",
+   "cite": "",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "Oklahoma has no law keeping medical debt off credit reports. A 2025 bill to limit it (HB 1709) stopped after a House committee vote and did not pass.",
+   "cite": "HB 1709 (2025), not enacted",
+   "url": "https://www.oklegislature.gov/BillInfo.aspx?Bill=HB1709&Session=2500",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "unknown",
+   "summary": "We could not find an Oklahoma law giving you an itemized bill on request. A 2025 bill (SB 1005) died in committee. If a creditor sues you over medical debt, it must attach an itemization of the charges to the lawsuit.",
+   "cite": "12 O.S. 193(B)(1)",
+   "url": "https://oklegislature.gov/cf_pdf/2023-24 ENR/hB/HB4148 ENR.PDF",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Since November 1, 2024, anyone suing you over medical debt must attach an itemization of the charges and proof the hospital follows price transparency laws. Before a default judgment, they must also file detailed proof of the debt.",
+   "cite": "12 O.S. 193 (HB 4148, 2024)",
+   "url": "https://oklegislature.gov/cf_pdf/2023-24 ENR/hB/HB4148 ENR.PDF",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Oklahoma Insurance Department",
+   "url": "https://www.oid.ok.gov/consumers/file-an-online-complaint/",
+   "phone": "1-800-522-0071 (OKC 405-521-2828, Tulsa 918-295-3700)"
+  }
+ },
+ {
+  "state": "OR",
+  "name": "Oregon",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "Since 2026, a ground ambulance cannot bill you beyond your in-network cost share for a covered ride, emergency or medically necessary transfer. Your plan pays the local set rate, or at least 325% of Medicare. Self-funded employer plans are covered only if they opt in.",
+   "cite": "Or. Laws 2025, ch. 614 (HB 3243), sec. 2 (ORS 743B.292)",
+   "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025orlaw0614.pdf",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "free at or under 200% FPL; at least 75% off 200-300%, 50% off 300-350%, 25% off 350-400% FPL",
+   "summary": "Nonprofit hospitals and their clinics must cut bills for medically necessary care based on household income. Hospitals must screen uninsured patients, Medicaid patients, and anyone owing over $500 before sending a bill. You can apply up to 12 months after paying.",
+   "cite": "ORS 442.614, 442.615",
+   "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors442.html",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Since 2026, no one may report an Oregon resident's medical debt to a credit bureau, and credit bureaus may not include it. A court can void a debt reported in violation. Whether federal credit law preempts state bans is disputed.",
+   "cite": "ORS 646A.677(11)-(12), as amended by SB 605 (2025)",
+   "url": "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB605/Enrolled",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "required",
+   "summary": "Licensed doctors, dentists, naturopaths, chiropractors and nurse practitioners must give an itemized bill listing each service. This rule does not clearly cover hospitals. No deadline is set.",
+   "cite": "ORS 676.310",
+   "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors676.html",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals must screen you for financial aid before sending a bill to collections. No interest if you qualify for free care. Otherwise interest is capped at 2% to 5% until judgment. Collection stops during an aid appeal. Family members who are not legally responsible cannot be pursued.",
+   "cite": "ORS 646A.677(4),(7)-(9); ORS 442.615",
+   "url": "https://apps.oregonlegislature.gov/liz/2025R1/Downloads/MeasureDocument/SB605/Enrolled",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Oregon Division of Financial Regulation (Consumer Advocacy)",
+   "url": "https://dfr.oregon.gov/help/complaints-licenses/Pages/file-complaint.aspx",
+   "phone": "888-877-4894"
+  }
+ },
+ {
+  "state": "PA",
+  "name": "Pennsylvania",
+  "ground_ambulance": {
+   "status": "partial",
+   "summary": "A narrow 2015 rule: for 911 emergency calls, if your insurer pays an out-of-network ambulance its in-network rate, the ambulance may bill you only your copay, coinsurance or deductible. There is no rate cap. It does not reach self-funded employer plans.",
+   "cite": "40 P.S. 635.7 (Insurance Company Law sec. 635.7, Act 84 of 2015)",
+   "url": "https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&ActNum=0084.&SessInd=0&SmthLwInd=0",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "We found no Pennsylvania law that requires hospitals to give free or discounted care at set income levels. A hospital financial assistance bill (HB 79) passed the House in 2025 but is still stuck in a Senate committee.",
+   "cite": "HB 79 (2025-26), not enacted",
+   "url": "https://www.palegis.us/legislation/bills/2025/hb79",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "We found no Pennsylvania law that bans or limits reporting medical debt to credit bureaus. Only federal rules and the credit bureaus' own policies apply.",
+   "cite": "none found",
+   "url": "",
+   "confidence": "unknown"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Under hospital patient rights rules, you have the right to examine your bill and get a detailed explanation of it. No deadline is set.",
+   "cite": "28 Pa. Code 103.22(b)(18)",
+   "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/028/chapter103/s103.22.html",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Pennsylvania wages cannot be garnished for most debts, medical bills included. Only a few listed debts such as support or landlord judgments can be garnished. This is a general rule, not one written just for medical debt.",
+   "cite": "42 Pa.C.S. 8127",
+   "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=42&div=0&chapter=81&section=27&subsctn=0",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Pennsylvania Insurance Department, Bureau of Consumer Services",
+   "url": "https://www.pa.gov/agencies/insurance/consumer-help-center/complaints-questions-help",
+   "phone": "1-877-881-6388"
+  }
+ },
+ {
+  "state": "RI",
+  "name": "Rhode Island",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "We found no Rhode Island law that stops ground ambulance balance bills. The state's out-of-network emergency rule covers hospital emergency departments, not ambulances. A 2026 bill (H 7485) would add ambulance protections; we could not confirm it passed.",
+   "cite": "R.I. Gen. Laws 27-18-76",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE27/27-18/27-18-76.htm",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "free up to 200% FPL; partial discount from 200% to 300% FPL",
+   "summary": "Rhode Island hospitals must give free care to uninsured, low-income Rhode Island residents with income up to 200% of the poverty level, and a discount between 200% and 300%. Each hospital sets its own discount scale.",
+   "cite": "216-RICR-40-10-23.14",
+   "url": "https://rules.sos.ri.gov/regulations/part/216-40-10-23",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Since January 1, 2025, credit bureaus may not record or report any medical debt in Rhode Island. Collection letters must tell you this. Federal preemption of state bans is disputed.",
+   "cite": "R.I. Gen. Laws 6-60-3, 6-60-4",
+   "url": "https://webserver.rilegislature.gov/statutes/TITLE6/6-60/6-60-3.htm",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "You get an itemized copy of your hospital bill on request. Patients must get a summarized bill within 30 days of discharge, and you can ask for an explanation of the bill.",
+   "cite": "R.I. Gen. Laws 23-17-19.1(11), (14)",
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-17/23-17-19.1.htm",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Since January 1, 2026, a medical debt judgment cannot be used to seize or attach your main home or garnish your wages. Interest on medical debt after June 26, 2025 is capped at 1.5% to 4%. Collection pauses during an insurance appeal.",
+   "cite": "R.I. Gen. Laws 9-25-3, 10-5-2, 10-5-8 (P.L. 2025, ch. 300); 6-26-11; 6-60-4(c)",
+   "url": "https://webserver.rilegislature.gov/PublicLaws/law25/law25300.htm",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Rhode Island Office of the Health Insurance Commissioner (consumer help through RIPIN)",
+   "url": "https://ohic.ri.gov/consumer-protection/file-complaint",
+   "phone": "1-855-747-3224"
+  }
+ }
+]

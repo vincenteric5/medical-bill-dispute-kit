@@ -1,0 +1,452 @@
+[
+ {
+  "state": "GA",
+  "name": "Georgia",
+  "ground_ambulance": {
+   "status": "partial",
+   "summary": "Starting January 1, 2027, if a first responder calls the ambulance and you have a state-regulated plan (not the State Health Benefit Plan for the payment-rate rule), you owe only your in-network copay, coinsurance or deductible. The plan pays the local set rate or up to 325% of Medicare. Self-funded employer plans are not covered.",
+   "cite": "O.C.G.A. 33-20E-23, as amended by HB 506 (2026), effective 1/1/2027",
+   "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-506/download",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "partial",
+   "threshold": "free under 125% FPL; free or sliding scale from 125% to at least 200% FPL",
+   "summary": "Only hospitals that take Indigent Care Trust Fund money must run a free or reduced-charge program: free care under 125% of poverty, free or sliding-scale care up to at least 200%. A hospital can stop once its spending reaches its Trust Fund amount.",
+   "cite": "Ga. Comp. R. & Regs. 111-3-6-.03(4)(f)10",
+   "url": "https://rules.sos.ga.gov/gac/111-3-6-.03",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No Georgia law found that stops medical debt from being reported to credit bureaus. 2025 and 2026 bills on medical debt (HB 765, SB 626) were not on the governor's 2026 signed list.",
+   "cite": "none",
+   "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "required",
+   "summary": "If you stayed in the hospital as an inpatient, the hospital or long-term care facility must give you an itemized statement of all charges within six business days after you are released.",
+   "cite": "O.C.G.A. 10-1-393(b)(14)",
+   "url": "https://consumer.georgia.gov/node/1586",
+   "confidence": "likely"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No Georgia law found that adds a waiting period, charity screening, interest cap or other limit on collecting medical debt. Proposed bills (HB 765, SB 626) were not signed in 2026.",
+   "cite": "none",
+   "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Georgia Office of Insurance and Safety Fire Commissioner, Consumer Services Division (surprise bills); Attorney General Consumer Protection Division for a missing itemized hospital bill (404-651-8600)",
+   "url": "https://oci.georgia.gov/file-consumer-insurance-complaint",
+   "phone": "404-656-2070 or 800-656-2298"
+  }
+ },
+ {
+  "state": "HI",
+  "name": "Hawaii",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "No Hawaii law found that limits surprise bills from ground ambulances. The federal No Surprises Act does not cover ground ambulances, so you can still be balance billed.",
+   "cite": "none",
+   "url": "https://cca.hawaii.gov/ins/filing-a-complaint/",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "No Hawaii law found that requires hospitals to give free or discounted care below an income level. A 2026 bill on hospital financial assistance reporting (HB 2501) stalled in the Senate. Ask the hospital for its own financial assistance policy.",
+   "cite": "none",
+   "url": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2501&year=2026",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No Hawaii law bans medical debt on credit reports. A 2026 bill to ban it (HB 2187) passed the House but stalled in the Senate and was not enacted.",
+   "cite": "none (HB 2187, 2026, not enacted)",
+   "url": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=HB&billnumber=2187&year=2026",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "none",
+   "summary": "No Hawaii law found giving a right to an itemized hospital bill. A 2026 bill (SB 2277) that would have required one before collections was not enacted. You can still ask the hospital for one.",
+   "cite": "none (SB 2277, 2026, not enacted)",
+   "url": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=2277&year=2026",
+   "confidence": "likely"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "No Hawaii law found that limits medical debt lawsuits, interest or liens. Bills to do so (SB 2165, SB 2277) were not enacted. Act 220 (2026) created a state program to buy and forgive some medical debt, if funds allow.",
+   "cite": "none (Act 220, 2026 creates debt relief only)",
+   "url": "https://www.capitol.hawaii.gov/session/measure_indiv.aspx?billtype=SB&billnumber=3025&year=2026",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Hawaii Department of Commerce and Consumer Affairs, Insurance Division",
+   "url": "https://cca.hawaii.gov/ins/filing-a-complaint/",
+   "phone": "844-808-3222"
+  }
+ },
+ {
+  "state": "ID",
+  "name": "Idaho",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "We found no Idaho law that stops an out-of-network ground ambulance from billing you the balance. The Idaho Department of Insurance says the federal surprise billing rules generally do not cover ground ambulance. We did not find a statute, so treat this as unconfirmed.",
+   "cite": "None found",
+   "url": "https://doi.idaho.gov/nosurprises",
+   "confidence": "unknown"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none found",
+   "summary": "We found no Idaho law requiring hospitals to give free or discounted care below an income level. Nonprofit hospitals still must have a federal financial assistance policy, so ask for it.",
+   "cite": "None found",
+   "url": "unknown",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "partial",
+   "summary": "Reporting medical debt to a credit bureau counts as an extraordinary collection action. It is not allowed until your insurer was billed, you got a final itemized notice, and 90 days passed (45 days with a 30-day warning, but then they cannot sue you).",
+   "cite": "Idaho Code 48-303(3), 48-304",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH3/SECT48-304",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Before any credit reporting, lawsuit, lien or garnishment, the provider must give you a final notice listing your services and charges and stating that a full itemized list is available if you ask. No deadline for the itemized list is set.",
+   "cite": "Idaho Code 48-303(4)",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH3/SECT48-303",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Idaho Patient Act: no suit, lien, garnishment or credit reporting until your insurer is billed within 45 days, you get notices, and 90 days pass after the final notice. No interest or fees for 60 days. Court fees are capped; you can recover $1,000 if they break the rules.",
+   "cite": "Idaho Code 48-304, 48-305, 48-311",
+   "url": "https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH3/SECT48-304",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Idaho Department of Insurance, Consumer Affairs",
+   "url": "https://doi.idaho.gov/consumers/health-insurance/nosurprises/complaint/",
+   "phone": "208-334-4250"
+  }
+ },
+ {
+  "state": "IL",
+  "name": "Illinois",
+  "ground_ambulance": {
+   "status": "partial",
+   "summary": "Starting January 1, 2027, if your state-regulated plan covers you, an out-of-network ambulance for an emergency or urgent trip can only charge you your in-network copay, coinsurance or deductible. Before that, only HMO members had this protection. Self-funded employer plans are not covered.",
+   "cite": "215 ILCS 5/356z.3a(b-10); 215 ILCS 125/4-15 (as amended by P.A. 104-248 and P.A. 104-732)",
+   "url": "https://ftp.ilga.gov/Public%20Acts/104/104-0732.htm",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "Free under 200% FPL, discounted to 600% FPL (rural and critical access hospitals: free under 125%, discounted to 300%)",
+   "summary": "If you are uninsured and apply, Illinois hospitals must give free care or a discount based on income for bills over $150 ($300 at rural hospitals). They also cannot collect more than 20% of your family income in 12 months.",
+   "cite": "210 ILCS 89/10",
+   "url": "https://ftp.ilga.gov/ILCS/Ch%200210/Act%200089/021000890K10.html",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Credit bureaus cannot put medical debt, or collection of medical debt, on your Illinois credit report. Debt put on a general credit card is not covered. Credit bureaus may argue federal credit law overrides state rules like this one.",
+   "cite": "815 ILCS 505/2EEEE (P.A. 103-648)",
+   "url": "https://ftp.ilga.gov/Public%20Acts/103/103-0648.htm",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Every hospital bill must tell you that you can get an itemized bill, and the hospital must give you one for inpatient and outpatient care when you ask. The law sets no deadline, but the hospital must answer billing letters within 10 business days.",
+   "cite": "210 ILCS 88/20, 88/25",
+   "url": "https://ftp.ilga.gov/ILCS/Ch%200210/Act%200088/021000880K20.html",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Hospitals must screen you for financial assistance and offer a payment plan before turning bills over to collections, and give uninsured patients 90 days to apply for aid. They cannot bill uninsured patients who qualify for free care. From January 1, 2027, no lien on your home.",
+   "cite": "210 ILCS 88/30, 88/35",
+   "url": "https://ftp.ilga.gov/ILCS/Ch%200210/Act%200088/021000880K30.html",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Illinois Attorney General, Health Care Bureau (hospital bills); Illinois Department of Insurance handles insurer surprise bills at https://idoihelpcenter.illinois.gov/s/",
+   "url": "https://illinoisattorneygeneral.gov/consumer-protection/Health-Care/",
+   "phone": "1-877-305-5145"
+  }
+ },
+ {
+  "state": "IN",
+  "name": "Indiana",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "If your plan is state-regulated insurance or an HMO, an out-of-network ground ambulance cannot bill you beyond your normal in-network copay or deductible. Covers all ground ambulance rides, not just emergencies. Excludes self-funded employer plans, Medicaid, the state employee plan, and hospital-system-owned ambulances.",
+   "cite": "Ind. Code 27-1-2.3-0.5, 27-1-2.3-4, 27-1-2.3-8.1, 27-1-2.3-8.2",
+   "url": "https://iga.in.gov/laws/2026/ic/titles/27#27-1-2.3-8.2",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "Indiana does not set an income level that entitles you to free or discounted hospital care. Nonprofit hospitals must have a community benefits plan that includes charity care, and all hospitals must tell you about their payment assistance programs.",
+   "cite": "Ind. Code 16-21-9-4, 16-21-9.5-3",
+   "url": "https://iga.in.gov/laws/2026/ic/titles/16#16-21-9.5",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No Indiana law stops medical debt from going on your credit report or being used by lenders. Insurers writing personal insurance may not count medical collections against you.",
+   "cite": "Ind. Code 27-2-21-16 (insurance scoring only)",
+   "url": "https://iga.in.gov/laws/2026/ic/titles/27#27-2-21-16",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Any health care provider must give you, on request, a copy of the itemized bill it sent to your insurer or Medicare (not Medicaid). The law sets no deadline and requires only one free copy.",
+   "cite": "Ind. Code 27-8-22-2, 27-8-22-4",
+   "url": "https://iga.in.gov/laws/2026/ic/titles/27#27-8-22-4",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Before sending a bill to collections or suing, a hospital must try to tell you about payment assistance and give you an application. For hospital debt incurred after June 30, 2026, a hospital the state finds out of compliance cannot collect, and you can raise that as a defense.",
+   "cite": "Ind. Code 16-21-9.5-6; 16-21-16-1 to 16-21-16-6",
+   "url": "https://iga.in.gov/laws/2026/ic/titles/16#16-21-16",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Indiana Department of Insurance, Consumer Services",
+   "url": "https://www.in.gov/idoi/consumer-services/",
+   "phone": "800-622-4461 or 317-232-2395"
+  }
+ },
+ {
+  "state": "IA",
+  "name": "Iowa",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "Iowa has no state law limiting surprise bills from out-of-network ground ambulances. The federal No Surprises Act covers air ambulances only, so a ground ambulance can still balance bill you.",
+   "cite": "None found; Iowa Code ch. 514C and 514J (2026) contain no ground ambulance billing limit",
+   "url": "https://www.legis.iowa.gov/docs/code/2026/514C.html",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "partial",
+   "threshold": "no income percentage set; county public hospitals must give free care to indigent county residents",
+   "summary": "Only county public hospitals must give free care to sick or injured county residents the hospital board finds indigent. State law sets no poverty-level cutoff, and private and nonprofit hospitals have no state charity care mandate.",
+   "cite": "Iowa Code 347.16(2)",
+   "url": "https://www.legis.iowa.gov/docs/code/2026/347.html",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "No Iowa law stops medical debt from being reported to credit bureaus or used in credit decisions. General debt collection rules in the Iowa Consumer Credit Code still apply.",
+   "cite": "None found; Iowa Code ch. 537 (2026) has no medical debt reporting limit",
+   "url": "https://www.legis.iowa.gov/docs/code/2026/537.html",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "required",
+   "summary": "Only county public hospitals: your bill is not payable until the hospital presents you an itemized statement. Other Iowa hospitals have no general state duty to itemize; no deadline is set.",
+   "cite": "Iowa Code 347.17",
+   "url": "https://www.legis.iowa.gov/docs/code/2026/347.html",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Narrow: a county public hospital may start collection only if the bill goes unpaid 60 days after it gives you an itemized statement. Iowa has no general medical debt rule on lawsuits, interest, garnishment or charity screening.",
+   "cite": "Iowa Code 347.17",
+   "url": "https://www.legis.iowa.gov/docs/code/2026/347.html",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Iowa Insurance Division",
+   "url": "https://iid.iowa.gov/consumers/filing-complaints",
+   "phone": "515-654-6600"
+  }
+ },
+ {
+  "state": "KS",
+  "name": "Kansas",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "Kansas has no law stopping a ground ambulance company from balance billing you. The federal No Surprises Act does not cover ground ambulances. Neither the 2025 nor 2026 summary of new Kansas laws includes one.",
+   "cite": "No statute found; Kansas Legislative Research Dept., 2026 Summary of Legislation",
+   "url": "https://klrd.gov/wp-content/uploads/2026/06/bill_summary_2026-z.pdf",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "Kansas law does not require hospitals to give free or discounted care based on income. Nonprofit hospitals must still have a federal financial assistance policy, so ask for it. A 2026 bill (HB 2736) requiring screening did not become law.",
+   "cite": "No statute found; HB 2736 (2026) not enacted",
+   "url": "https://kslegislature.gov/li/b2025_26/measures/hb2736/",
+   "confidence": "likely"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "Kansas has no state law limiting medical debt on credit reports. HB 2736 (2026) would have barred hospital reporting until charity care screening, but it did not pass. Federal credit bureau rules may still apply.",
+   "cite": "No statute found; HB 2736 (2026) not enacted",
+   "url": "https://kslegislature.gov/li/b2025_26/measures/hb2736/",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "none",
+   "summary": "We found no Kansas law giving patients a general right to an itemized hospital bill. Ask anyway; federal rules and most hospitals will provide one.",
+   "cite": "No statute found",
+   "url": "https://klrd.gov/wp-content/uploads/2026/06/bill_summary_2026-z.pdf",
+   "confidence": "unknown"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "Kansas has no law aimed specifically at medical debt collection, lawsuits, interest or liens. General Kansas wage garnishment limits still apply.",
+   "cite": "No statute found; HB 2736 (2026) not enacted",
+   "url": "https://kslegislature.gov/li/b2025_26/measures/hb2736/",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Kansas Insurance Department, Consumer Assistance Division",
+   "url": "https://www.insurance.kansas.gov/consumers/file-a-complaint",
+   "phone": "800-432-2484"
+  }
+ },
+ {
+  "state": "KY",
+  "name": "Kentucky",
+  "ground_ambulance": {
+   "status": "none",
+   "summary": "Kentucky has no law stopping ground ambulance balance billing. Bills to ban it (HB 245 in 2025, HB 447 in 2026) died in committee. The federal No Surprises Act does not cover ground ambulances.",
+   "cite": "No statute; HB 447 (2026 RS) not enacted",
+   "url": "https://apps.legislature.ky.gov/record/26rs/hb447.html",
+   "confidence": "likely"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none set by state law",
+   "summary": "Kentucky sets no income level for free or discounted hospital care. Hospitals paid from the state's indigent care fund must post a sign saying they accept patients regardless of ability to pay. Ask for the hospital's financial assistance policy.",
+   "cite": "KRS 205.640(6)",
+   "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=47703",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "none",
+   "summary": "Kentucky has no law limiting medical debt on credit reports. HB 231 (2026) would have banned it but stayed in committee. Federal credit bureau rules may still apply.",
+   "cite": "No statute; HB 231 (2026 RS) not enacted",
+   "url": "https://apps.legislature.ky.gov/record/26rs/hb231.html",
+   "confidence": "likely"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Ask and the hospital must give you one free itemized bill within 30 days of discharge or 15 days of your request, whichever is later. Every bill must say an itemized statement is available, and staff must explain charges.",
+   "cite": "KRS 216B.250",
+   "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=9240",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "none",
+   "summary": "Kentucky has no law aimed specifically at medical debt collection. A 2026 bill to cap medical debt interest at 3% (HB 73) died in committee. General state interest and garnishment rules apply.",
+   "cite": "No statute; HB 73 (2026 RS) not enacted",
+   "url": "https://apps.legislature.ky.gov/record/26rs/hb73.html",
+   "confidence": "likely"
+  },
+  "complaint": {
+   "agency": "Kentucky Department of Insurance, Consumer Protection Division",
+   "url": "https://insurance.ky.gov/ppc/forms/complaints_home.aspx",
+   "phone": "502-564-6034"
+  }
+ },
+ {
+  "state": "LA",
+  "name": "Louisiana",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "For emergency ground ambulance rides covered by a state-regulated plan, you owe only your in-network copay, coinsurance or deductible, and the ambulance may not bill you more. Your plan pays the local government rate or 325% of Medicare. Air ambulances and self-funded employer plans are not covered.",
+   "cite": "La. R.S. 22:1880.2",
+   "url": "https://www.legis.la.gov/legis/Law.aspx?d=1337472",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "none",
+   "threshold": "none found",
+   "summary": "We found no Louisiana law that requires hospitals to give free or discounted care below an income level. Nonprofit hospitals must still follow their federal financial assistance policy, so ask for it.",
+   "cite": "unknown",
+   "url": "unknown",
+   "confidence": "unknown"
+  },
+  "credit_reporting": {
+   "status": "partial",
+   "summary": "No general ban. But if an in-network provider reports you to a credit bureau for an amount it was not allowed to bill you, it must send a letter correcting your credit record within 10 days of your written notice, or pay your costs to fix it.",
+   "cite": "La. R.S. 22:1876",
+   "url": "https://www.legis.la.gov/Legis/LawPrint.aspx?d=509037",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "required",
+   "summary": "Licensed hospitals must give each patient a copy of the itemized statement of billed services within 10 business days after discharge, and must give an interim statement if you ask for one during your stay.",
+   "cite": "La. R.S. 40:2010",
+   "url": "https://www.legis.la.gov/Legis/Law.aspx?d=97952",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Since June 9, 2026, interest on medical debt for medically necessary care cannot be more than 3% a year, and any higher contract rate is void. Debt put on a credit card or bank loan is not covered. The Attorney General enforces this and takes complaints.",
+   "cite": "La. R.S. 51:1501 to 1504 (Act 897 of 2026)",
+   "url": "https://legis.la.gov/Legis/ViewDocument.aspx?d=1481256",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Louisiana Department of Insurance (for medical debt interest over 3%: Louisiana Attorney General)",
+   "url": "https://www.ldi.la.gov/consumers/complaints/file-a-complaint",
+   "phone": "1-800-259-5300"
+  }
+ },
+ {
+  "state": "ME",
+  "name": "Maine",
+  "ground_ambulance": {
+   "status": "protected",
+   "summary": "For covered emergency ambulance services under a state-regulated plan, you pay only your in-network cost share and your plan must hold you harmless for the rest. Plans pay out-of-network ambulances the lesser of their rate or 180% of Medicare. Self-funded employer plans are not covered.",
+   "cite": "24-A M.R.S. 4303-C(2)(D-1), (F); 24-A M.R.S. 4303-F",
+   "url": "https://legislature.maine.gov/legis/statutes/24-A/title24-Asec4303-C.html",
+   "confidence": "verified"
+  },
+  "charity_care": {
+   "status": "mandate",
+   "threshold": "free under 200% FPL; payment plan capped at 4% of monthly income up to 400% FPL",
+   "summary": "Maine hospitals must give free, medically necessary care to Maine residents with family income at or below 200% of the federal poverty level. Up to 400% FPL you can get a payment plan capped at 4% of monthly income.",
+   "cite": "22 M.R.S. 1716-A",
+   "url": "https://legislature.maine.gov/statutes/22/title22sec1716-A.html",
+   "confidence": "verified"
+  },
+  "credit_reporting": {
+   "status": "ban",
+   "summary": "Credit bureaus may not put medical debt on your credit report, and providers, collectors and debt buyers may not report it. This 2025 law may be challenged as preempted by the federal Fair Credit Reporting Act.",
+   "cite": "10 M.R.S. 1310-H(4)",
+   "url": "https://legislature.maine.gov/statutes/10/title10sec1310-H.html",
+   "confidence": "verified"
+  },
+  "itemized_bill": {
+   "status": "on_request",
+   "summary": "Hospitals must tell you in writing at discharge that you can get an itemized bill. You can ask any time within 7 years, and the hospital must send it within 30 days of your request.",
+   "cite": "22 M.R.S. 1712",
+   "url": "https://legislature.maine.gov/statutes/22/title22sec1712.html",
+   "confidence": "verified"
+  },
+  "collections_limits": {
+   "status": "yes",
+   "summary": "Collectors cannot charge interest or fees on medical debt, must pause if you may qualify for charity care, and cannot sue you at or under 300% FPL without proof of notice and 30 days. Medical debt judgments cannot garnish wages or be enforced against your home.",
+   "cite": "32 M.R.S. 11013; 9-A M.R.S. 5-116-A; 22 M.R.S. 1718-J",
+   "url": "https://legislature.maine.gov/legis/statutes/32/title32sec11013.html",
+   "confidence": "verified"
+  },
+  "complaint": {
+   "agency": "Maine Bureau of Insurance",
+   "url": "https://www.maine.gov/pfr/insurance/consumers/file-a-complaint-dispute",
+   "phone": "1-800-300-5000 or 207-624-8475"
+  }
+ }
+]
