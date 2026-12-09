@@ -161,6 +161,14 @@ details.right[open] summary::after { content: "\2212"; }
 details.right .body { padding: 0 18px 16px; display: grid; gap: 8px; color: var(--ink-soft); font-size: .95rem; max-width: 70ch; }
 details.right .body strong { color: var(--ink); }
 details.right .body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.st-row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+.st-row:first-of-type { border-top: 0; }
+.st-row .k { font-weight: 600; }
+.st-row .v { color: var(--ink-soft); }
+.st-row .v .src { display: block; font-size: .85rem; margin-top: 4px; }
+.st-row .soon { font-weight: 600; color: var(--warn); }
+.st-row.on .k::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 8px; vertical-align: middle; }
+@media (max-width: 640px) { .st-row { grid-template-columns: 1fr; gap: 4px; } }
 footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-soft); font-size: .9rem; }
 footer .wrap { display: grid; gap: 10px; max-width: 860px; }
 @media (max-width: 640px) {
@@ -241,6 +249,10 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
       </div>
       <p class="hint">About 6 in 10 US community hospitals are nonprofit, and every one of them must have a written financial assistance policy. Check the hospital's website for "financial assistance" or "charity care", or search its name at <a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener">apps.irs.gov/app/eos</a>. If it shows up there, it is tax-exempt. Many hospitals are listed under their parent health system's name, so also search that name.</p>
     </fieldset>
+    <fieldset>
+      <legend>Your state</legend>
+      <label class="field" style="max-width:320px"><span class="hint">Where the care happened. State law is often stronger than the federal rules.</span><select id="f_state"><option value="">Choose a state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></label>
+    </fieldset>
   </div>
 </section>
 
@@ -293,6 +305,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
   </div>
   <div id="plan_callouts" style="display:grid;gap:10px"></div>
   <div class="plan" id="plan_list"></div>
+  <div id="state_block" class="card" style="display:grid;gap:12px"></div>
 </section>
 
 <section class="step" id="letters">
@@ -394,9 +407,13 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
   var fieldIds = ['f_name','f_phone','f_addr','f_patient','f_acct','f_provider','f_provaddr','f_dos','f_billdate','f_amount','f_firstbill','f_insurer','f_claim','f_insaddr','f_denydate','f_gfe','f_gfedate','f_collector','f_colladdr','f_colldate','f_household','f_income','f_monthly'];
 
   var state = {
-    coverage: 'insured', place: 'er', issues: ['wrong'], facility: 'unknown',
+    coverage: 'insured', place: 'er', issues: ['wrong'], facility: 'unknown', st: '',
     fields: {}, lines: [], edited: {}, log: []
   };
+  var STATES = {}; var statesLoaded = null; /* null = loading, false = failed, true = loaded */
+  function stData() { return state.st && STATES[state.st] ? STATES[state.st] : null; }
+  function stOn(field, statuses) { var d = stData(); if (!d || !d[field]) return null; return statuses.indexOf(d[field].status) !== -1 ? d[field] : null; }
+  function stCite(f) { return f && f.cite ? ' (' + f.cite + ')' : ''; }
 
   function load() {
     try {
@@ -408,6 +425,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
         state.place = s.place || state.place;
         state.issues = Array.isArray(s.issues) ? s.issues : state.issues;
         state.facility = s.facility || state.facility;
+        state.st = typeof s.st === 'string' ? s.st : '';
         state.fields = s.fields || {};
         state.lines = Array.isArray(s.lines) ? s.lines : [];
         state.edited = s.edited || {};
@@ -496,6 +514,8 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
 '3. ' + (state.coverage === 'insured' ? 'The explanation of how my insurance payment and contractual adjustments were applied to each line.\n' : 'Your self-pay or uninsured discount policy and confirmation of whether it was applied.\n') +
 '4. A copy of your Financial Assistance Policy and its plain-language summary and application form.\n\n' +
 'Please place this account on hold and do not refer it to any collection agency or report it to any credit bureau while I review these documents and while any dispute is open. I will respond within 30 days of receiving the itemized bill.\n\n' +
+(function () { var f = stOn('itemized_bill', ['required', 'on_request']); return f ? 'Under ' + (stData().name) + ' law' + stCite(f) + ', I am entitled to this itemized statement on request. ' : ''; })() +
+(function () { var f = stOn('collections_limits', ['yes']); return f ? 'I also note that ' + (stData().name) + ' law' + stCite(f) + ' limits collection activity on medical debt, and I expect this account to be handled accordingly.\n\n' : ''; })() +
 'Please send the documents to the address above' + (has('f_phone') ? ' or call me at ' + state.fields.f_phone.trim() : '') + '. Thank you.' + signoff();
       }
     },
@@ -564,7 +584,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
         return senderBlock() + providerBlock() + reLine('Application for financial assistance') +
 'To whom it may concern:\n\n' +
 'I am writing to apply for financial assistance (charity care) for the account above, and to request that the account be placed on hold while my application is reviewed.\n\n' +
-nonprofitLine() + 'Please send me, or point me to online:\n\n' +
+nonprofitLine() + (function () { var f = stOn('charity_care', ['mandate', 'partial']); return f ? 'In addition, ' + stData().name + ' law' + stCite(f) + ' requires hospitals to provide free or discounted care to eligible patients' + (f.threshold ? ' (' + f.threshold + ')' : '') + '. ' : ''; })() + 'Please send me, or point me to online:\n\n' +
 '1. Your Financial Assistance Policy and its plain-language summary.\n' +
 '2. The application form and a list of the documents you accept as proof of income.\n' +
 '3. Confirmation that the account is on hold, with no collection activity, credit reporting, or sale of the debt, until a written eligibility decision is made.\n\n' +
@@ -604,8 +624,24 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
 '3. Proof that the amount you claim, ' + moneyOr('f_amount', 'amount claimed') + ', is correct, including any interest or fees added and your legal basis for adding them.\n' +
 (state.coverage === 'insured' ? '4. Documentation that the claim was submitted to my insurer, ' + v('f_insurer', 'insurer') + ', and the resulting explanation of benefits.\n' : '4. Documentation of whether a Good Faith Estimate was issued and whether the provider\'s financial assistance policy was applied.\n') +
 '5. Your license to collect debts in my state, if one is required.\n\n' +
+(function () { var f = stOn('credit_reporting', ['ban', 'partial']); return f ? 'Note that ' + stData().name + ' law' + stCite(f) + ' restricts reporting medical debt to consumer reporting agencies. ' : ''; })() +
+(function () { var f = stOn('collections_limits', ['yes']); return f ? stData().name + ' law' + stCite(f) + ' also limits collection of medical debt, and I expect you to comply with it.\n\n' : ''; })() +
 'I am also disputing the underlying charges directly with the provider' + (issue('afford') ? ' and applying for its financial assistance program' : '') + '. If you report this debt to any credit bureau before validating it, I will file complaints with the Consumer Financial Protection Bureau and my state attorney general.\n\n' +
 'Communicate with me only in writing at the address above.' + signoff();
+      }
+    },
+    stground: {
+      title: 'State law notice: ground ambulance balance bill',
+      who: 'To the ambulance provider, with a copy to your insurer',
+      show: function () { return state.coverage === 'insured' && state.place === 'ground' && issue('oon') && !!stOn('ground_ambulance', ['protected', 'partial']); },
+      text: function () {
+        var f = stOn('ground_ambulance', ['protected', 'partial']) || {}; var d = stData() || {};
+        return senderBlock() + providerBlock() + reLine('Notice under ' + (d.name || 'state') + ' balance billing law') +
+'To whom it may concern:\n\n' +
+'I received a bill dated ' + dateOr('f_billdate', 'date on the bill') + ' for ' + moneyOr('f_amount', 'amount billed') + ' for ground ambulance transport. I am covered by ' + v('f_insurer', 'insurer') + ' (claim or reference number ' + v('f_claim', 'claim number') + ').\n\n' +
+(d.name || 'State') + ' law' + stCite(f) + ' limits what a ground ambulance provider may bill a patient covered by a state-regulated health plan. ' + (f.summary || '') + '\n\n' +
+'Please bill my health plan, accept the amount the law allows, withdraw any balance above my in-network cost sharing, and confirm in writing that this account will not be sent to collections. If my plan is a self-funded employer plan outside state regulation, please tell me so in writing and I will take this up with the plan.\n\n' +
+'If I do not receive written confirmation within 30 days I will file a complaint with ' + ((d.complaint || {}).agency || 'my state insurance regulator') + ((d.complaint || {}).phone ? ' (' + d.complaint.phone + ')' : '') + '.\n\nA copy of this letter is going to my health plan.' + signoff();
       }
     },
     payplan: {
@@ -652,7 +688,9 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
     if (insured && issue('oon') && (state.place === 'er' || state.place === 'hospital' || state.place === 'air')) {
       items.push({ tier: 'first', title: 'Send the No Surprises Act notice', why: 'For emergency care, out-of-network doctors inside an in-network hospital, and air ambulance, the law caps your bill at the in-network amount. The provider has to take the rest up with your insurer, not you.', deadline: 'No deadline for you, but send it before you pay anything. Complaint line if they refuse: 1-800-985-3059.', letter: 'nsa' });
     }
-    if (insured && issue('oon') && state.place === 'ground') {
+    if (insured && issue('oon') && state.place === 'ground' && stOn('ground_ambulance', ['protected', 'partial'])) {
+      items.push({ tier: 'first', title: 'Send the state ground ambulance notice', why: stData().name + ' limits what a ground ambulance can bill you if your plan is state-regulated. Self-funded employer plans are outside state law, so ask HR which kind you have.', deadline: 'No deadline for you. Send it before paying anything.', letter: 'stground' });
+    } else if (insured && issue('oon') && state.place === 'ground') {
       callouts.push({ cls: 'warn', html: '<strong>Ground ambulance bills are the gap in the federal law.</strong> The No Surprises Act does not cover them. A growing number of states do, usually only for state-regulated plans, so search your state name with "ground ambulance balance billing law". Also check whether the ambulance was run by a city or county, since public agencies often have hardship waivers. Ask your insurer to pay the claim at the in-network rate and request the itemized bill below.' });
     }
     if (insured && issue('oon') && state.place === 'office') {
@@ -697,6 +735,33 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
   }
 
   var TIER_LABEL = { first: 'Do first', then: 'Then', ifneeded: 'If needed' };
+
+  var ST_FIELDS = [
+    ['ground_ambulance', 'Ground ambulance bills', ['protected', 'partial']],
+    ['charity_care', 'Hospital free or discounted care', ['mandate', 'partial']],
+    ['itemized_bill', 'Itemized bill', ['required', 'on_request']],
+    ['credit_reporting', 'Medical debt on credit reports', ['ban', 'partial']],
+    ['collections_limits', 'Limits on collections and lawsuits', ['yes']]
+  ];
+  function fmtIso(s) { var d = parseDate(s); return d ? fmtDate(d) : s; }
+  function renderStateBlock() {
+    var el = $('#state_block');
+    if (!state.st) { el.innerHTML = '<h3>Your state\'s extra rules</h3><p class="hint">Pick your state in step 1. Many states add protections on top of the federal ones: ambulance bills, mandatory free care, credit reporting bans, and more.</p>'; return; }
+    if (statesLoaded === null) { el.innerHTML = '<h3>Your state\'s extra rules</h3><p class="hint">Loading state rules.</p>'; return; }
+    var d = stData();
+    if (!d) { el.innerHTML = '<h3>Your state\'s extra rules</h3><p class="hint">State rules could not be loaded in this view. The federal rights above still apply everywhere.</p>'; return; }
+    var rows = ST_FIELDS.map(function (f) {
+      var x = d[f[0]] || {}; var on = f[2].indexOf(x.status) !== -1;
+      var conf = x.confidence === 'likely' ? ' Described by a state agency; statute not read.' : (x.confidence === 'unknown' ? ' Not confirmed.' : '');
+      var pending = x.status === 'pending';
+      var body = on ? esc(x.summary || '') : pending ? ('<span class="soon">Coming' + (x.effective && x.effective !== 'unknown' ? ' ' + esc(fmtIso(x.effective)) : '') + '.</span> ' + esc(x.summary || '')) : (x.status === 'none' ? 'No state law found. The federal rules above apply.' : 'We could not confirm a state rule here. The federal rules above apply.');
+      var src = (on || pending) && x.url ? '<span class="src">Source: <a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.cite || x.url) + '</a>.' + esc(conf) + '</span>' : ((on || pending) && x.cite ? '<span class="src">Source: ' + esc(x.cite) + '.' + esc(conf) + '</span>' : '');
+      return '<div class="st-row' + (on ? ' on' : '') + '"><div class="k">' + f[1] + '</div><div class="v">' + body + src + '</div></div>';
+    }).join('');
+    var c = d.complaint || {};
+    var comp = c.agency ? '<div class="st-row on"><div class="k">Where to complain</div><div class="v">' + esc(c.agency) + (c.phone ? ', ' + esc(c.phone) : '') + (c.url ? '<span class="src"><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.url) + '</a></span>' : '') + '</div></div>' : '';
+    el.innerHTML = '<h3>' + esc(d.name) + ' adds these rules</h3><p class="hint">Green dot means the state gives you something the federal rules do not today. "Coming" means a law is passed but not yet in force. Checked against the cited statute or state agency page on 2026-12-09; laws change, so open the source.</p><div>' + rows + comp + '</div>';
+  }
 
   function renderPlan() {
     var p = buildPlan();
@@ -845,13 +910,22 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
     gfeChoice.title = state.coverage === 'selfpay' ? '' : 'Good Faith Estimates are required for uninsured and self-pay patients. Insured patients: ask your insurer for an estimate and appeal through them.';
   }
   function renderAll() {
-    syncVisibility(); renderPlan(); renderLetters(); renderScript();
+    syncVisibility(); renderPlan(); renderStateBlock(); renderLetters(); renderScript();
+  }
+  function loadStates() {
+    try {
+      fetch('data/states.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (arr) {
+        (arr || []).forEach(function (s) { if (s && s.state) STATES[s.state] = s; });
+        statesLoaded = true; renderStateBlock(); renderPlan(); renderLetters();
+      }).catch(function () { statesLoaded = false; renderStateBlock(); });
+    } catch (e) { statesLoaded = false; renderStateBlock(); }
   }
   function applyStateToForm() {
     $$('input[name="coverage"]').forEach(function (r) { r.checked = r.value === state.coverage; });
     $$('input[name="place"]').forEach(function (r) { r.checked = r.value === state.place; });
     $$('input[name="facility"]').forEach(function (r) { r.checked = r.value === state.facility; });
     $$('input[name="issue"]').forEach(function (c) { c.checked = issue(c.value); });
+    var sel = $('#f_state'); if (sel) sel.value = state.st || '';
     fieldIds.forEach(function (id) { var el = $('#' + id); if (el) el.value = state.fields[id] || ''; });
   }
   $('#situation').addEventListener('change', function () {
@@ -859,6 +933,7 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
     state.place = ($('input[name="place"]:checked') || {}).value || 'er';
     state.facility = ($('input[name="facility"]:checked') || {}).value || 'unknown';
     state.issues = $$('input[name="issue"]:checked').map(function (c) { return c.value; });
+    state.st = ($('#f_state') || {}).value || '';
     save(); renderAll();
   });
   $('#details').addEventListener('input', function (e) {
@@ -878,6 +953,7 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
   load();
   applyStateToForm();
   renderAll();
+  loadStates();
   renderLog();
   renderLines();
 })();
