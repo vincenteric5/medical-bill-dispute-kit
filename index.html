@@ -684,7 +684,7 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
       items.push({ tier: 'ifneeded', title: 'Negotiate a payment plan or a reduced lump sum', why: 'Only after the disputes and assistance decision are done, so you are negotiating the real number. Many hospitals will accept a reduced lump sum or an interest-free payment plan if you ask. Get it in writing before you pay.', deadline: 'No deadline. Do not let a "prompt pay discount" expiration rush you past the steps above.', letter: 'payplan' });
     }
     if (issue('collections')) {
-      callouts.push({ cls: 'crit', html: '<strong>If you receive court papers, do not ignore them.</strong> A default judgment is how medical debt turns into wage garnishment. Showing up, or calling legal aid (lsc.gov) the day the papers arrive, gives you a chance to contest the amount or negotiate. Also know: under the three credit bureaus' current voluntary policies, medical collections under $500 are not reported, and paid ones are removed.' });
+      callouts.push({ cls: 'crit', html: '<strong>If you receive court papers, do not ignore them.</strong> A default judgment is how medical debt turns into wage garnishment. Showing up, or calling legal aid (lsc.gov) the day the papers arrive, gives you a chance to contest the amount or negotiate. Also know: under the three credit bureaus\' current voluntary policies, medical collections under $500 are not reported, and paid ones are removed.' });
     }
     if (!items.length) {
       items.push({ tier: 'then', title: 'Start with the itemized bill', why: 'Pick at least one problem above. If none fits, the itemized bill request is always the right first move.', deadline: '', letter: 'itemized' });
