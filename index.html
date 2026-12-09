@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Bill Dispute Kit</title>
+<meta name="claude:search" content="A free, private tool for anyone in the United States who got a medical bill that looks wrong, too high, or impossible to pay. You answer a few questions about the bill, and the page builds a step-by-step plan, ready-to-send letters (itemized bill request, billing error dispute, No Surprises Act notice, financial assistance request, insurer appeal, debt validation, payment plan offer), a phone script and a call log. Nothing you type leaves your browser. Also called a hospital bill helper, medical debt toolkit or charity care letter generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: one calm column like a well-set government form, with the plan and letters as stamped cards. */
+  --paper: #f5f7f8;
+  --card: #ffffff;
+  --ink: #15202b;
+  --ink-soft: #4a5a68;
+  --line: #d6dde3;
+  --accent: #1d4f91;        /* ballpoint blue, the color you sign with */
+  --accent-ink: #ffffff;
+  --accent-soft: #e4ecf7;
+  --good: #1f7a4d;
+  --good-soft: #e3f3ea;
+  --warn: #9a6400;
+  --warn-soft: #fbf0d6;
+  --crit: #a32d2d;
+  --crit-soft: #f9e3e3;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11171d; --card: #192129; --ink: #e8edf1; --ink-soft: #a4b1bd; --line: #2d3943;
+    --accent: #7fa8e6; --accent-ink: #0c1a2e; --accent-soft: #1d2d44;
+    --good: #6cc495; --good-soft: #15352a; --warn: #e4b45a; --warn-soft: #3a2d10; --crit: #ef8a8a; --crit-soft: #42201f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11171d; --card: #192129; --ink: #e8edf1; --ink-soft: #a4b1bd; --line: #2d3943;
+  --accent: #7fa8e6; --accent-ink: #0c1a2e; --accent-soft: #1d2d44;
+  --good: #6cc495; --good-soft: #15352a; --warn: #e4b45a; --warn-soft: #3a2d10; --crit: #ef8a8a; --crit-soft: #42201f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+header.top { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+header.top .wrap { display: grid; gap: 16px; }
+.eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+.lede { font-size: 1.15rem; max-width: 62ch; color: var(--ink-soft); }
+.privacy { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink-soft); width: fit-content; }
+.privacy svg { width: 14px; height: 14px; }
+main { padding: 8px 0 64px; display: grid; gap: 40px; }
+section.step { display: grid; gap: 18px; padding-top: 32px; }
+.step-head { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: baseline; }
+.step-num { font-family: var(--display); font-size: 1.1rem; font-weight: 600; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; width: 32px; height: 32px; display: inline-grid; place-items: center; align-self: center; }
+.step-head p { color: var(--ink-soft); grid-column: 2; max-width: 65ch; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; font-size: .95rem; line-height: 1.3; }
+.choice input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 500; }
+.choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 18px; }
+label.field { display: grid; gap: 5px; font-size: .9rem; color: var(--ink-soft); font-weight: 500; }
+label.field input, label.field select, label.field textarea {
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%;
+}
+label.field input:focus-visible, label.field select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint { font-size: .85rem; color: var(--ink-soft); }
+.hint a { color: var(--accent); }
+.span2 { grid-column: 1 / -1; }
+.hidden { display: none !important; }
+
+/* Plan */
+.plan { display: grid; gap: 12px; }
+.plan-item { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); border-left-width: 5px; }
+.plan-item.first { border-left-color: var(--crit); }
+.plan-item.then { border-left-color: var(--warn); }
+.plan-item.ifneeded { border-left-color: var(--accent); }
+.pill { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; width: fit-content; height: fit-content; }
+.first .pill { background: var(--crit-soft); color: var(--crit); }
+.then .pill { background: var(--warn-soft); color: var(--warn); }
+.ifneeded .pill { background: var(--accent-soft); color: var(--accent); }
+.plan-item h3 { margin-bottom: 4px; }
+.plan-item p { color: var(--ink-soft); font-size: .95rem; }
+.plan-item .deadline { margin-top: 8px; font-size: .9rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.plan-item .deadline strong { color: var(--crit); }
+.plan-item a.jump { font-size: .9rem; display: inline-block; margin-top: 8px; }
+.callout { border-radius: 12px; padding: 14px 18px; display: grid; gap: 6px; font-size: .95rem; }
+.callout.warn { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
+.callout.good { background: var(--good-soft); border: 1px solid color-mix(in srgb, var(--good) 35%, transparent); }
+.callout.crit { background: var(--crit-soft); border: 1px solid color-mix(in srgb, var(--crit) 35%, transparent); }
+.callout strong { font-weight: 700; }
+
+/* Letters */
+.letter { display: grid; gap: 12px; }
+.letter-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; }
+.letter-head .who { font-size: .9rem; color: var(--ink-soft); }
+.letter textarea { width: 100%; min-height: 420px; font-family: var(--mono); font-size: .88rem; line-height: 1.5; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px; resize: vertical; white-space: pre-wrap; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; font-weight: 600; font-size: .92rem; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent); }
+button.quiet { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+button:disabled { opacity: .5; cursor: default; }
+.toast { font-size: .9rem; color: var(--good); font-weight: 600; min-height: 1.2em; }
+.toast.bad { color: var(--crit); }
+.edited-note { font-size: .85rem; color: var(--warn); }
+
+/* Disputed lines editor */
+table.lines { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.lines th, table.lines td { text-align: left; padding: 6px 6px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.lines input, table.lines select { font: inherit; font-size: .92rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100%; }
+table.lines td.amt { width: 110px; }
+table.lines td.rm { width: 40px; }
+table.lines button.x { padding: 4px 8px; font-size: .8rem; }
+.table-scroll { overflow-x: auto; }
+
+/* Phone script */
+.script ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.script li strong { font-weight: 600; }
+.log { display: grid; gap: 10px; }
+.log-row { display: grid; grid-template-columns: 1fr 1fr 2fr auto; gap: 8px; align-items: start; }
+.log-row input, .log-row textarea { font: inherit; font-size: .92rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; width: 100%; }
+.log-row textarea { min-height: 38px; resize: vertical; }
+.log-head { font-size: .8rem; color: var(--ink-soft); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+
+/* Rights */
+.rights { display: grid; gap: 12px; }
+details.right { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0; }
+details.right summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.right summary::-webkit-details-marker { display: none; }
+details.right summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+details.right[open] summary::after { content: "\2212"; }
+details.right .body { padding: 0 18px 16px; display: grid; gap: 8px; color: var(--ink-soft); font-size: .95rem; max-width: 70ch; }
+details.right .body strong { color: var(--ink); }
+details.right .body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--ink-soft); font-size: .9rem; }
+footer .wrap { display: grid; gap: 10px; max-width: 860px; }
+@media (max-width: 640px) {
+  .plan-item { grid-template-columns: 1fr; gap: 8px; }
+  .log-row { grid-template-columns: 1fr 1fr; }
+  .log-row textarea { grid-column: 1 / -1; }
+  header.top { padding: 32px 0 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choice span, button { transition: background-color .15s, border-color .15s; }
+}
+@media print {
+  header.top, .step:not(#letters), footer, .btn-row, .toast { display: none; }
+  .letter textarea { border: 0; min-height: 0; font-family: var(--body); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">For anyone in the United States holding a medical bill they don't trust</div>
+    <h1>Medical Bill Dispute Kit</h1>
+    <p class="lede">Answer a few questions about the bill. The page builds your plan in order, writes the letters, and tells you the deadlines that matter. Most hospital bills contain at least one error, and most hospitals have a financial assistance program they do not advertise.</p>
+    <div class="privacy" title="This page has no server. Everything stays in your browser.">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+      Nothing you type leaves this page. It is saved only in this browser.
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="step" id="situation">
+  <div class="step-head">
+    <span class="step-num">1</span>
+    <h2>Your situation</h2>
+    <p>Pick everything that applies. The plan below changes as you click.</p>
+  </div>
+  <div class="card" style="display:grid;gap:22px">
+    <fieldset>
+      <legend>Coverage when you got care</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="coverage" value="insured" checked><span>I had health insurance</span></label>
+        <label class="choice"><input type="radio" name="coverage" value="selfpay"><span>I was uninsured or paying myself</span></label>
+        <label class="choice"><input type="radio" name="coverage" value="govt"><span>Medicare or Medicaid</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Where the care happened</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="place" value="er" checked><span>Emergency room</span></label>
+        <label class="choice"><input type="radio" name="place" value="hospital"><span>Hospital stay, surgery or hospital outpatient</span></label>
+        <label class="choice"><input type="radio" name="place" value="office"><span>Doctor's office, clinic, lab or imaging center</span></label>
+        <label class="choice"><input type="radio" name="place" value="ground"><span>Ground ambulance</span></label>
+        <label class="choice"><input type="radio" name="place" value="air"><span>Air ambulance</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>What's wrong</legend>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="issue" value="wrong" checked><span>The amount looks wrong or too high</span></label>
+        <label class="choice"><input type="checkbox" name="issue" value="oon"><span>Billed as out-of-network, or a surprise balance bill</span></label>
+        <label class="choice"><input type="checkbox" name="issue" value="gfe"><span>I got a Good Faith Estimate and the bill is much higher</span></label>
+        <label class="choice"><input type="checkbox" name="issue" value="denied"><span>My insurer denied the claim</span></label>
+        <label class="choice"><input type="checkbox" name="issue" value="afford"><span>I can't afford to pay it</span></label>
+        <label class="choice"><input type="checkbox" name="issue" value="collections"><span>A collection agency is contacting me</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>The hospital or facility</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="facility" value="nonprofit"><span>Nonprofit hospital</span></label>
+        <label class="choice"><input type="radio" name="facility" value="forprofit"><span>For-profit hospital</span></label>
+        <label class="choice"><input type="radio" name="facility" value="unknown" checked><span>Not sure</span></label>
+      </div>
+      <p class="hint">About 6 in 10 US hospitals are nonprofit, and every one of them must have a written financial assistance policy. Check the hospital's website for "financial assistance" or "charity care", or search its name at <a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener">apps.irs.gov/app/eos</a>. If it shows up there, it is nonprofit.</p>
+    </fieldset>
+  </div>
+</section>
+
+<section class="step" id="details">
+  <div class="step-head">
+    <span class="step-num">2</span>
+    <h2>Details for the letters</h2>
+    <p>Leave anything blank and the letters will show a bracketed placeholder you can fill in later. Dates set your deadlines.</p>
+  </div>
+  <div class="card grid2">
+    <label class="field">Your full name<input id="f_name" placeholder="As it appears on the bill"></label>
+    <label class="field">Your phone<input id="f_phone" placeholder="For a callback"></label>
+    <label class="field span2">Your mailing address<input id="f_addr" placeholder="Street, city, state, ZIP"></label>
+    <label class="field">Patient's name, if not you<input id="f_patient" placeholder="Leave blank if you are the patient"></label>
+    <label class="field">Account or invoice number<input id="f_acct" placeholder="Top of the bill"></label>
+    <label class="field span2">Provider or hospital name<input id="f_provider" placeholder="Exactly as printed on the bill"></label>
+    <label class="field span2">Provider billing address<input id="f_provaddr" placeholder="The address for payments or billing questions"></label>
+    <label class="field">Date(s) of service<input id="f_dos" placeholder="e.g. March 3, 2026 or Mar 3 to Mar 5, 2026"></label>
+    <label class="field">Date on the bill<input id="f_billdate" type="date"></label>
+    <label class="field">Total amount billed to you<input id="f_amount" inputmode="decimal" placeholder="e.g. 4,812.00"></label>
+    <label class="field">Date of your first bill after discharge<input id="f_firstbill" type="date"><span class="hint">Starts the 240-day window to apply for hospital financial assistance.</span></label>
+    <div class="span2 grid2" id="insured_fields">
+      <label class="field">Insurance company<input id="f_insurer" placeholder="Name on your card"></label>
+      <label class="field">Claim or reference number<input id="f_claim" placeholder="From the Explanation of Benefits"></label>
+      <label class="field">Insurer appeals address or fax<input id="f_insaddr" placeholder="On the denial letter or the back of your card"></label>
+      <label class="field">Date on the denial letter<input id="f_denydate" type="date"></label>
+    </div>
+    <div class="span2 grid2" id="gfe_fields">
+      <label class="field">Good Faith Estimate total<input id="f_gfe" inputmode="decimal" placeholder="The estimate you were given in writing"></label>
+      <label class="field">Date you received the estimate<input id="f_gfedate" type="date"></label>
+    </div>
+    <div class="span2 grid2" id="collections_fields">
+      <label class="field">Collection agency name<input id="f_collector"></label>
+      <label class="field">Collection agency address<input id="f_colladdr"></label>
+      <label class="field">Date of their first letter or call<input id="f_colldate" type="date"><span class="hint">You have 30 days from their first written notice to demand validation.</span></label>
+    </div>
+    <div class="span2 grid2" id="afford_fields">
+      <label class="field">People in your household<input id="f_household" inputmode="numeric" placeholder="Including you"></label>
+      <label class="field">Household income before taxes, per year<input id="f_income" inputmode="decimal" placeholder="Rough number is fine"></label>
+      <label class="field">What you could pay per month, if anything<input id="f_monthly" inputmode="decimal" placeholder="Optional"></label>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="plan">
+  <div class="step-head">
+    <span class="step-num">3</span>
+    <h2>Your plan, in order</h2>
+    <p>Do the red items first. Everything here is a letter or a call you can do yourself for free.</p>
+  </div>
+  <div id="plan_callouts" style="display:grid;gap:10px"></div>
+  <div class="plan" id="plan_list"></div>
+</section>
+
+<section class="step" id="letters">
+  <div class="step-head">
+    <span class="step-num">4</span>
+    <h2>Your letters</h2>
+    <p>Each letter updates as you type above. Edit anything you like in the box, then copy it into an email, a patient portal message, or print it and send it by mail. Keep a copy of everything you send, with the date.</p>
+  </div>
+  <div id="letters_list" style="display:grid;gap:28px"></div>
+</section>
+
+<section class="step" id="phone">
+  <div class="step-head">
+    <span class="step-num">5</span>
+    <h2>When you call</h2>
+    <p>Billing offices move faster on the phone, and nothing counts unless you write it down.</p>
+  </div>
+  <div class="card script" style="display:grid;gap:16px">
+    <ol id="script_list"></ol>
+    <div class="callout warn">
+      <strong>Never pay anything on the phone to "lock in a discount" before you have the itemized bill and an answer on financial assistance.</strong>
+      A paid bill is nearly impossible to get refunded. A disputed bill cannot go to a collector while the hospital is reviewing it, if you ask for a hold in writing.
+    </div>
+  </div>
+  <div class="card log">
+    <h3>Call log</h3>
+    <p class="hint">Saved in this browser. Collectors and billing offices keep records of every call. So should you.</p>
+    <div class="log-row log-head"><span>Date</span><span>Who I spoke to</span><span>What they said, reference number</span><span></span></div>
+    <div id="log_rows" style="display:grid;gap:8px"></div>
+    <div class="btn-row"><button class="ghost" id="log_add" type="button">Add a call</button></div>
+  </div>
+</section>
+
+<section class="step" id="rights">
+  <div class="step-head">
+    <span class="step-num">6</span>
+    <h2>The rules the letters rely on</h2>
+    <p>Plain language, with the source so you can check it yourself.</p>
+  </div>
+  <div class="rights">
+    <details class="right"><summary>You can demand an itemized bill</summary><div class="body">
+      <p>A summary bill shows one number. An itemized bill shows every line with its billing code (CPT or HCPCS for procedures, revenue codes for hospital departments). That is where duplicate charges, wrong quantities, and charges for things that never happened show up. Hospitals provide one on request; several states require it by law. Ask in writing and ask for a hold on the account while you review.</p>
+      <p>Hospitals must also post their standard charges online under the federal Hospital Price Transparency rule (45 CFR Part 180). You can compare your line items against that file. Source: <a href="https://www.cms.gov/priorities/key-initiatives/hospital-price-transparency" target="_blank" rel="noopener">cms.gov hospital price transparency</a>.</p>
+    </div></details>
+    <details class="right"><summary>The No Surprises Act stops most surprise out-of-network bills</summary><div class="body">
+      <p>Since January 1, 2022, if you have a private health plan, you cannot be billed more than your in-network cost sharing for:</p>
+      <ul>
+        <li><strong>Emergency care</strong>, including care after you are stabilized until you can safely be moved, at any hospital or free-standing ER.</li>
+        <li><strong>Out-of-network doctors at an in-network hospital or surgery center</strong>, such as anesthesiologists, radiologists, pathologists, assistant surgeons, hospitalists and intensivists. These providers cannot ask you to sign away this protection.</li>
+        <li><strong>Air ambulance</strong> flights.</li>
+      </ul>
+      <p>The provider must bill your insurer and work out the rest with them. Ground ambulances are not covered by the federal law, though some states cover them. Medicare and Medicaid have their own balance billing protections. If a provider will not fix it, complain to the federal No Surprises Help Desk at 1-800-985-3059 or at <a href="https://www.cms.gov/nosurprises" target="_blank" rel="noopener">cms.gov/nosurprises</a>. Statute: 42 U.S.C. 300gg-131 through 300gg-139.</p>
+    </div></details>
+    <details class="right"><summary>Uninsured or self-pay: your Good Faith Estimate is enforceable</summary><div class="body">
+      <p>Providers must give uninsured and self-pay patients a written Good Faith Estimate before scheduled care. If the final bill is at least $400 more than the estimate, you can file a Patient-Provider Dispute Resolution request within 120 calendar days of the bill date. It costs $25. An independent reviewer decides what you owe, and the provider cannot send the bill to collections while the dispute is open.</p>
+      <p>Start here: <a href="https://www.cms.gov/nosurprises/consumers/medical-bill-disagreements-if-you-are-uninsured" target="_blank" rel="noopener">cms.gov, medical bill disagreements if you are uninsured</a>.</p>
+    </div></details>
+    <details class="right"><summary>Nonprofit hospitals must offer financial assistance</summary><div class="body">
+      <p>Every nonprofit hospital must have a written Financial Assistance Policy under Internal Revenue Code section 501(r), publish it, and tell patients about it. Many cover households up to 200 to 400 percent of the federal poverty level, with free care at the low end and steep discounts above it. You can apply up to 240 days after your first post-discharge bill, and the hospital cannot sue you, report you to credit bureaus, or sell the debt until it has made reasonable efforts to find out whether you qualify.</p>
+      <p>Insured patients can qualify too. Many for-profit hospitals also have programs. The nonprofit <a href="https://dollarfor.org" target="_blank" rel="noopener">Dollar For</a> will check your eligibility and help you apply for free. Regulation: 26 CFR 1.501(r)-4 and 1.501(r)-6.</p>
+    </div></details>
+    <details class="right"><summary>You can appeal an insurance denial, twice</summary><div class="body">
+      <p>Most plans must let you file an internal appeal within 180 days of the denial. The plan must decide within 30 days for care you have not had yet, or 60 days for care already received. If they deny again, you can request an independent external review within 4 months. Many denials are overturned on appeal, especially coding and "not medically necessary" denials when your doctor writes a letter of support.</p>
+      <p>Ask for the plan's full reason, the specific policy language, and your claim file. Source: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/" target="_blank" rel="noopener">healthcare.gov, appealing a decision</a>. Your state insurance department can help: <a href="https://content.naic.org/state-insurance-departments" target="_blank" rel="noopener">find yours at naic.org</a>.</p>
+    </div></details>
+    <details class="right"><summary>Collectors must prove the debt before they can push</summary><div class="body">
+      <p>Under the Fair Debt Collection Practices Act, a collection agency must send you a validation notice. If you dispute the debt in writing within 30 days, they must stop collecting until they send verification. Ask for the itemized bill, proof they own or were assigned the account, and the original creditor's name. This applies to outside collectors, not to the hospital's own billing department. Statute: 15 U.S.C. 1692g.</p>
+      <p>On credit reports: the three bureaus do not report medical collections under $500, remove paid medical collections, and wait one year before reporting any medical debt. A 2025 federal rule that would have removed all medical debt from credit reports was struck down in court in July 2025, so those bureau policies are what stand, plus any state law. Check <a href="https://www.consumerfinance.gov/consumer-tools/medical-debt/" target="_blank" rel="noopener">consumerfinance.gov</a> for the current rules and to file a complaint.</p>
+    </div></details>
+    <details class="right"><summary>Where to get a human to help</summary><div class="body">
+      <ul>
+        <li><strong>Dollar For</strong>, free help applying for hospital charity care: <a href="https://dollarfor.org" target="_blank" rel="noopener">dollarfor.org</a></li>
+        <li><strong>Patient Advocate Foundation</strong>, free case management for people with serious illness: <a href="https://www.patientadvocate.org" target="_blank" rel="noopener">patientadvocate.org</a>, 1-800-532-5274</li>
+        <li><strong>No Surprises Help Desk</strong> (federal): 1-800-985-3059</li>
+        <li><strong>Your state attorney general</strong> consumer protection line, for billing practices that feel abusive</li>
+        <li><strong>Legal aid</strong> if you have been sued: <a href="https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help" target="_blank" rel="noopener">lsc.gov</a>. Never ignore a court summons. Showing up usually wins or settles.</li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This kit explains general rules and writes letters from your own words. It is not legal advice and it does not know your state's extra protections, which are often stronger than the federal ones. If a bill is large, a free call to legal aid or a patient advocate is worth it.</p>
+    <p>Everything you type is stored only in this browser. Clear it with the button below, or by clearing your browser data.</p>
+    <div class="btn-row"><button class="quiet" id="clear_all" type="button">Erase everything I typed</button><span class="toast" id="clear_toast"></span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'mbdk.v1';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var fieldIds = ['f_name','f_phone','f_addr','f_patient','f_acct','f_provider','f_provaddr','f_dos','f_billdate','f_amount','f_firstbill','f_insurer','f_claim','f_insaddr','f_denydate','f_gfe','f_gfedate','f_collector','f_colladdr','f_colldate','f_household','f_income','f_monthly'];
+
+  var state = {
+    coverage: 'insured', place: 'er', issues: ['wrong'], facility: 'unknown',
+    fields: {}, lines: [], edited: {}, log: []
+  };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && typeof s === 'object') {
+        state.coverage = s.coverage || state.coverage;
+        state.place = s.place || state.place;
+        state.issues = Array.isArray(s.issues) ? s.issues : state.issues;
+        state.facility = s.facility || state.facility;
+        state.fields = s.fields || {};
+        state.lines = Array.isArray(s.lines) ? s.lines : [];
+        state.edited = s.edited || {};
+        state.log = Array.isArray(s.log) ? s.log : [];
+      }
+    } catch (e) { /* storage unavailable, run in memory */ }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- helpers ---------- */
+  function v(id, placeholder) {
+    var x = (state.fields[id] || '').trim();
+    return x || ('[' + placeholder + ']');
+  }
+  function has(id) { return !!(state.fields[id] || '').trim(); }
+  function issue(k) { return state.issues.indexOf(k) !== -1; }
+  function money(s) {
+    var n = parseFloat(String(s || '').replace(/[^0-9.]/g, ''));
+    if (isNaN(n)) return null;
+    return n;
+  }
+  function fmtMoney(n) {
+    if (n === null || n === undefined) return null;
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function moneyOr(id, placeholder) {
+    var n = money(state.fields[id]);
+    return n === null ? '[' + placeholder + ']' : fmtMoney(n);
+  }
+  function parseDate(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return null;
+    return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function fmtDate(d) { return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); }
+  function dateOr(id, placeholder) { var d = parseDate(state.fields[id]); return d ? fmtDate(d) : '[' + placeholder + ']'; }
+  function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  function daysUntil(d) { return Math.round((d - today()) / 86400000); }
+  function deadlineText(fromId, days, what) {
+    var d = parseDate(state.fields[fromId]);
+    if (!d) return 'Deadline: ' + days + ' days from the ' + what + '. Enter that date above to see it.';
+    var due = addDays(d, days);
+    var left = daysUntil(due);
+    var s = 'Deadline: ' + fmtDate(due);
+    if (left < 0) s += ' (<strong>' + Math.abs(left) + ' days ago</strong>. Send it anyway and ask them to accept it; many do.)';
+    else if (left <= 14) s += ' (<strong>' + left + ' days left</strong>)';
+    else s += ' (' + left + ' days left)';
+    return s;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function todayLong() { return fmtDate(today()); }
+  function senderBlock() {
+    return v('f_name', 'Your name') + '\n' + v('f_addr', 'Your address') + '\n' + v('f_phone', 'Your phone') + '\n\n' + todayLong() + '\n\n';
+  }
+  function reLine(extra) {
+    var pat = has('f_patient') ? state.fields.f_patient.trim() : v('f_name', 'Your name');
+    var s = 'Re: Patient ' + pat + ', account ' + v('f_acct', 'account number') + ', date(s) of service ' + v('f_dos', 'dates of service');
+    if (extra) s += '\n' + extra;
+    return s + '\n\n';
+  }
+  function providerBlock() { return v('f_provider', 'Provider name') + '\nBilling Department\n' + v('f_provaddr', 'Provider billing address') + '\n\n'; }
+  function signoff() { return '\n\nSincerely,\n\n\n' + v('f_name', 'Your name'); }
+  function nonprofitLine() {
+    return state.facility === 'nonprofit'
+      ? 'As a tax-exempt hospital, you are required under Internal Revenue Code section 501(r) to maintain and publicize a Financial Assistance Policy and to make reasonable efforts to determine whether a patient is eligible before taking any extraordinary collection action. '
+      : 'If your facility is tax-exempt, Internal Revenue Code section 501(r) requires you to maintain and publicize a Financial Assistance Policy and to make reasonable efforts to determine whether a patient is eligible before taking any extraordinary collection action. ';
+  }
+
+  /* ---------- letters ---------- */
+  var LETTERS = {
+    itemized: {
+      title: 'Request for an itemized bill and a hold on the account',
+      who: 'To the provider or hospital billing office',
+      show: function () { return issue('wrong') || issue('oon') || issue('afford') || issue('denied') || (issue('collections') && state.coverage !== 'govt') || issue('gfe'); },
+      text: function () {
+        return senderBlock() + providerBlock() + reLine() +
+'To whom it may concern:\n\n' +
+'I received a statement dated ' + dateOr('f_billdate', 'date on the bill') + ' for ' + moneyOr('f_amount', 'amount billed') + '. Before I can review or pay this bill, I need a complete itemized statement. Please send me:\n\n' +
+'1. An itemized bill listing every charge with its date, description, quantity, unit price, and the billing code (CPT or HCPCS code and, for facility charges, the revenue code).\n' +
+'2. The UB-04 or CMS-1500 claim form(s) as submitted' + (state.coverage === 'insured' ? ' to my insurer, ' + v('f_insurer', 'insurer') : '') + ', or a statement that no claim was filed.\n' +
+'3. ' + (state.coverage === 'insured' ? 'The explanation of how my insurance payment and contractual adjustments were applied to each line.\n' : 'Your self-pay or uninsured discount policy and confirmation of whether it was applied.\n') +
+'4. A copy of your Financial Assistance Policy and its plain-language summary and application form.\n\n' +
+'Please place this account on hold and do not refer it to any collection agency or report it to any credit bureau while I review these documents and while any dispute is open. I will respond within 30 days of receiving the itemized bill.\n\n' +
+'Please send the documents to the address above' + (has('f_phone') ? ' or call me at ' + state.fields.f_phone.trim() : '') + '. Thank you.' + signoff();
+      }
+    },
+    dispute: {
+      title: 'Dispute of specific charges',
+      who: 'To the provider or hospital billing office, after you have the itemized bill',
+      show: function () { return issue('wrong'); },
+      text: function () {
+        var lines = state.lines.filter(function (l) { return (l.desc || '').trim() || (l.code || '').trim(); });
+        var list = lines.length ? lines.map(function (l, i) {
+          var amt = money(l.amount);
+          return (i + 1) + '. ' + ((l.desc || '').trim() || '[description]') + (l.code ? ' (code ' + l.code.trim() + ')' : '') + (amt !== null ? ', ' + fmtMoney(amt) : '') + '\n   Reason: ' + reasonText(l.reason);
+        }).join('\n') : '1. [Line item, code, amount]\n   Reason: [why it is wrong]';
+        var total = lines.reduce(function (a, l) { var n = money(l.amount); return a + (n || 0); }, 0);
+        return senderBlock() + providerBlock() + reLine('Formal billing dispute') +
+'To whom it may concern:\n\n' +
+'I have reviewed the itemized statement for the account above and I dispute the following charges' + (total ? ', totaling ' + fmtMoney(total) : '') + ':\n\n' + list + '\n\n' +
+'Please correct these items and send me a revised itemized statement. If you believe any disputed charge is accurate, send me the supporting documentation for that specific charge: the relevant pages of the medical record, the medication administration record, the supply log, or the physician order that supports it. Charges without supporting documentation should be removed.\n\n' +
+(state.coverage === 'insured' ? 'Where a charge is corrected, please also submit a corrected claim to ' + v('f_insurer', 'my insurer') + ' and send me the updated explanation of benefits. ' : '') +
+'Please keep this account on hold, with no collection activity or credit reporting, until this dispute is resolved in writing. I am keeping a copy of this letter and a record of all contact about this account.' + signoff();
+      }
+    },
+    nsa: {
+      title: 'No Surprises Act notice: you may not balance bill me',
+      who: 'To the out-of-network provider, with a copy to your insurer',
+      show: function () { return state.coverage === 'insured' && issue('oon') && (state.place === 'er' || state.place === 'hospital' || state.place === 'air'); },
+      text: function () {
+        var why = state.place === 'er'
+          ? 'This bill is for emergency services. Under the No Surprises Act (42 U.S.C. 300gg-131 and 300gg-111), an out-of-network provider or facility furnishing emergency services, including post-stabilization services, may not bill a patient more than the in-network cost-sharing amount determined by the patient\'s health plan.'
+          : state.place === 'air'
+          ? 'This bill is for air ambulance services. Under the No Surprises Act (42 U.S.C. 300gg-135 and 300gg-112), an out-of-network air ambulance provider may not bill a patient more than the in-network cost-sharing amount determined by the patient\'s health plan.'
+          : 'This bill is for non-emergency services furnished by an out-of-network provider at an in-network facility. Under the No Surprises Act (42 U.S.C. 300gg-132), such a provider may not bill a patient more than the in-network cost-sharing amount determined by the patient\'s health plan. I did not receive a compliant notice and did not give written consent to waive these protections, and for ancillary services (anesthesiology, radiology, pathology, laboratory, neonatology, assistant surgeons, hospitalists, intensivists) consent cannot be requested at all.';
+        return senderBlock() + providerBlock() + reLine('Notice of protection under the No Surprises Act') +
+'To whom it may concern:\n\n' +
+'I received a bill dated ' + dateOr('f_billdate', 'date on the bill') + ' for ' + moneyOr('f_amount', 'amount billed') + '. ' + why + '\n\n' +
+'I am covered by ' + v('f_insurer', 'insurer') + ' (claim or reference number ' + v('f_claim', 'claim number') + '). Please:\n\n' +
+'1. Withdraw the balance bill and bill me only for my in-network cost sharing as stated on the explanation of benefits from my plan.\n' +
+'2. Submit or resubmit the claim to my plan and resolve any payment dispute directly with the plan through the federal independent dispute resolution process, as the law provides.\n' +
+'3. Confirm in writing that this account will not be sent to collections or reported to any credit bureau.\n\n' +
+'If I do not receive written confirmation within 30 days, I will file a complaint with the federal No Surprises Help Desk (1-800-985-3059, cms.gov/nosurprises) and with my state insurance regulator. Providers that knowingly balance bill in violation of the Act face civil penalties of up to $10,000 per violation.\n\n' +
+'A copy of this letter is going to my health plan.' + signoff();
+      }
+    },
+    gfe: {
+      title: 'Bill exceeds the Good Faith Estimate',
+      who: 'To the provider, before or alongside a federal dispute filing',
+      show: function () { return state.coverage === 'selfpay' && issue('gfe'); },
+      text: function () {
+        var g = money(state.fields.f_gfe), a = money(state.fields.f_amount);
+        var diff = (g !== null && a !== null) ? a - g : null;
+        return senderBlock() + providerBlock() + reLine('Bill exceeds Good Faith Estimate') +
+'To whom it may concern:\n\n' +
+'On ' + dateOr('f_gfedate', 'date of estimate') + ' you gave me a Good Faith Estimate of ' + moneyOr('f_gfe', 'estimate amount') + ' for these services, as required for uninsured and self-pay patients under 45 CFR 149.610. The bill I received, dated ' + dateOr('f_billdate', 'date on the bill') + ', is for ' + moneyOr('f_amount', 'amount billed') + (diff !== null ? ', which is ' + fmtMoney(diff) + ' more than the estimate' : '') + '.\n\n' +
+'Please adjust the bill to the estimated amount and send me a corrected statement. I did not request or agree to any additional services beyond those described in the estimate.\n\n' +
+(diff !== null && diff < 400 ? 'Although this difference is below the $400 threshold for the federal dispute process, I am asking you to honor your estimate as a matter of good faith and to document in writing why the bill differs. ' : 'If you do not adjust the bill within 14 days, I will file a Patient-Provider Dispute Resolution request with the Centers for Medicare and Medicaid Services under 45 CFR 149.620, which I am entitled to do within 120 days of the bill date because the bill exceeds the estimate by $400 or more. While that dispute is open you may not send this account to collections, and the independent reviewer\'s determination will be binding. ') +
+'\n\nPlease place this account on hold until this is resolved in writing.' + signoff();
+      }
+    },
+    fap: {
+      title: 'Request for financial assistance and a hold on the account',
+      who: 'To the hospital billing or financial counseling office',
+      show: function () { return issue('afford') && state.place !== 'ground' && state.place !== 'air'; },
+      text: function () {
+        var hh = has('f_household') ? state.fields.f_household.trim() : '[number]';
+        var inc = moneyOr('f_income', 'yearly household income');
+        return senderBlock() + providerBlock() + reLine('Application for financial assistance') +
+'To whom it may concern:\n\n' +
+'I am writing to apply for financial assistance (charity care) for the account above, and to request that the account be placed on hold while my application is reviewed.\n\n' +
+nonprofitLine() + 'Please send me, or point me to online:\n\n' +
+'1. Your Financial Assistance Policy and its plain-language summary.\n' +
+'2. The application form and a list of the documents you accept as proof of income.\n' +
+'3. Confirmation that the account is on hold, with no collection activity, credit reporting, or sale of the debt, until a written eligibility decision is made.\n\n' +
+'My household has ' + hh + ' people and a gross annual income of about ' + inc + '. ' +
+(state.coverage === 'insured' ? 'I have insurance, and I understand that insured patients are eligible under most policies when the remaining balance is a hardship. ' : '') +
+'I am applying within the 240-day application period that began with my first billing statement' + (has('f_firstbill') ? ' on ' + dateOr('f_firstbill', '') : '') + '.\n\n' +
+'If I do not qualify for free care, please apply any partial discount for which I qualify, confirm that my bill does not exceed the amounts generally billed to insured patients for the same services, and then let me know what interest-free payment plan is available' + (money(state.fields.f_monthly) !== null ? '. I can pay about ' + fmtMoney(money(state.fields.f_monthly)) + ' per month' : '') + '.' + signoff();
+      }
+    },
+    appeal: {
+      title: 'Internal appeal of a claim denial',
+      who: 'To your insurance company\'s appeals department',
+      show: function () { return state.coverage === 'insured' && issue('denied'); },
+      text: function () {
+        return v('f_name', 'Your name') + '\n' + v('f_addr', 'Your address') + '\n' + v('f_phone', 'Your phone') + '\n\n' + todayLong() + '\n\n' +
+v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 'Appeals address or fax') + '\n\n' +
+'Re: Appeal of denied claim\nMember: ' + v('f_name', 'Your name') + (has('f_patient') ? '\nPatient: ' + state.fields.f_patient.trim() : '') + '\nClaim or reference number: ' + v('f_claim', 'claim number') + '\nProvider: ' + v('f_provider', 'provider') + '\nDate(s) of service: ' + v('f_dos', 'dates of service') + '\nDenial dated: ' + dateOr('f_denydate', 'denial date') + '\n\n' +
+'To whom it may concern:\n\n' +
+'I am formally appealing your denial of the claim above. I am filing this appeal within the 180-day window required by 29 CFR 2560.503-1 and 45 CFR 147.136.\n\n' +
+'Please provide me, free of charge, with everything the regulations entitle me to: the specific reason for the denial, the exact plan provision or clinical criteria you relied on, a copy of any internal rule or guideline used, the name and credentials of any reviewer, and a complete copy of my claim file.\n\n' +
+'The services were medically necessary and were ordered by my treating physician. [In two or three sentences, say what happened and why the care was needed. If the denial says "not medically necessary", attach a letter from your doctor. If it says "out of network" for emergency care, state that it was an emergency and cite the No Surprises Act. If it is a coding or authorization issue, say the provider is submitting a corrected claim.]\n\n' +
+'Please complete your review within the time the law allows (30 days for pre-service claims, 60 days for post-service claims) and send me a written decision. If you uphold the denial, treat this letter as my request for an independent external review, and send me the forms and instructions for that review.\n\n' +
+'Enclosed: copy of the denial letter, the bill, and [any supporting records or physician letter].' + signoff();
+      }
+    },
+    validation: {
+      title: 'Debt validation request to the collection agency',
+      who: 'To the collection agency, within 30 days of their first notice',
+      show: function () { return issue('collections'); },
+      text: function () {
+        return senderBlock() + v('f_collector', 'Collection agency name') + '\n' + v('f_colladdr', 'Collection agency address') + '\n\n' +
+'Re: Your notice dated ' + dateOr('f_colldate', 'date of their notice') + ' regarding an alleged debt to ' + v('f_provider', 'original creditor') + ', account ' + v('f_acct', 'account number') + '\n\n' +
+'To whom it may concern:\n\n' +
+'I dispute this debt and request validation under the Fair Debt Collection Practices Act, 15 U.S.C. 1692g(b). Until you provide the following, you must cease all collection activity on this account and must not report it to any credit bureau:\n\n' +
+'1. An itemized statement from the original creditor showing every charge, with dates of service and billing codes, and every payment and adjustment applied.\n' +
+'2. The name and address of the original creditor and documentation that this debt was assigned or sold to you, with the date.\n' +
+'3. Proof that the amount you claim, ' + moneyOr('f_amount', 'amount claimed') + ', is correct, including any interest or fees added and your legal basis for adding them.\n' +
+(state.coverage === 'insured' ? '4. Documentation that the claim was submitted to my insurer, ' + v('f_insurer', 'insurer') + ', and the resulting explanation of benefits.\n' : '4. Documentation of whether a Good Faith Estimate was issued and whether the provider\'s financial assistance policy was applied.\n') +
+'5. Your license to collect debts in my state, if one is required.\n\n' +
+'I am also disputing the underlying charges directly with the provider' + (issue('afford') ? ' and applying for its financial assistance program' : '') + '. If you report this debt to any credit bureau before validating it, I will file complaints with the Consumer Financial Protection Bureau and my state attorney general.\n\n' +
+'Communicate with me only in writing at the address above.' + signoff();
+      }
+    },
+    payplan: {
+      title: 'Payment plan or settlement offer',
+      who: 'To the provider billing office, only after assistance and disputes are settled',
+      show: function () { return issue('afford') || issue('wrong'); },
+      text: function () {
+        var m = money(state.fields.f_monthly);
+        return senderBlock() + providerBlock() + reLine('Payment proposal') +
+'To whom it may concern:\n\n' +
+'Now that the itemized charges have been reviewed' + (issue('afford') ? ' and my financial assistance application has been decided' : '') + ', I want to resolve the remaining balance of [confirmed balance].\n\n' +
+'Option A. I can pay ' + (m !== null ? fmtMoney(m) : '[amount]') + ' per month on an interest-free payment plan with no fees, starting on [date]. Please confirm the plan in writing, including the total, the number of payments, and that the account will not be sent to collections while payments are current.\n\n' +
+'Option B. I can pay a single lump sum of [amount, often 40 to 60 percent of the balance] within 30 days of your written acceptance, as payment in full. Hospitals routinely accept payments near the Medicare rate for the same services, which is typically a fraction of the charge master amount, and you avoid the cost of collection.\n\n' +
+'Please reply in writing. I will not make any payment until I have written confirmation of the agreed amount and terms, with the words "payment in full" where applicable. If a prompt-pay or self-pay discount is available, please apply it first and show the discounted balance.' + signoff();
+      }
+    }
+  };
+
+  var REASONS = {
+    dup: 'This charge appears twice for the same item or service on the same date.',
+    notdone: 'I did not receive this item or service. Please provide the medical record entry that documents it.',
+    qty: 'The quantity billed is higher than what was provided. Please provide the administration or supply record.',
+    unbundle: 'This item is a component of another procedure billed on the same date and should not be billed separately.',
+    upcode: 'The level or complexity billed does not match the care documented. Please provide the record that supports this code.',
+    insurance: 'This should have been covered by my insurance. Please submit or correct the claim and apply the contractual adjustment.',
+    innet: 'This provider is in my network. The balance above my in-network cost sharing is not my responsibility under your contract with my plan.',
+    other: '[Explain]'
+  };
+  function reasonText(k) { return REASONS[k] || REASONS.other; }
+
+  /* ---------- plan ---------- */
+  function buildPlan() {
+    var items = [], callouts = [];
+    var govt = state.coverage === 'govt';
+    var selfpay = state.coverage === 'selfpay';
+    var insured = state.coverage === 'insured';
+
+    if (govt) {
+      callouts.push({ cls: 'good', html: '<strong>Medicare and Medicaid both ban most balance billing.</strong> A provider who accepts Medicare assignment or participates in Medicaid cannot bill you beyond your copay or coinsurance. Call 1-800-MEDICARE (1-800-633-4227) or your state Medicaid office before you pay anything beyond the amount on your Medicare Summary Notice.' });
+    }
+    if (issue('collections')) {
+      items.push({ tier: 'first', title: 'Send the debt validation letter', why: 'A written dispute within 30 days legally freezes the collector until they prove the debt. Send it by certified mail or email with a read receipt.', deadline: deadlineText('f_colldate', 30, 'collector\'s first notice'), letter: 'validation' });
+    }
+    if (insured && issue('oon') && (state.place === 'er' || state.place === 'hospital' || state.place === 'air')) {
+      items.push({ tier: 'first', title: 'Send the No Surprises Act notice', why: 'For emergency care, out-of-network doctors inside an in-network hospital, and air ambulance, the law caps your bill at the in-network amount. The provider has to take the rest up with your insurer, not you.', deadline: 'No deadline for you, but send it before you pay anything. Complaint line if they refuse: 1-800-985-3059.', letter: 'nsa' });
+    }
+    if (insured && issue('oon') && state.place === 'ground') {
+      callouts.push({ cls: 'warn', html: '<strong>Ground ambulance bills are the gap in the federal law.</strong> The No Surprises Act does not cover them. About twenty states do, so search your state name with "ground ambulance balance billing law". Also check whether the ambulance was run by a city or county, since public agencies often have hardship waivers. Ask your insurer to pay the claim at the in-network rate and request the itemized bill below.' });
+    }
+    if (insured && issue('oon') && state.place === 'office') {
+      callouts.push({ cls: 'warn', html: '<strong>An out-of-network office visit is usually not covered by the No Surprises Act</strong> unless you were told the provider was in-network. If a staff member or the insurer\'s directory said so, write down who, when and where, and appeal with your insurer: plans must honor an inaccurate directory listing by charging you in-network cost sharing.' });
+    }
+    if (selfpay && issue('gfe')) {
+      items.push({ tier: 'first', title: 'Dispute the bill against your Good Faith Estimate', why: 'If the bill is $400 or more over the written estimate, a federal reviewer can set what you owe for a $25 fee. Collections must stop while it is open. The letter below asks the provider to fix it first.', deadline: deadlineText('f_billdate', 120, 'date on the bill') + ' to file at cms.gov/nosurprises.', letter: 'gfe' });
+    }
+    if (selfpay && !issue('gfe') && state.place !== 'er') {
+      callouts.push({ cls: 'warn', html: '<strong>Were you given a written Good Faith Estimate before this care?</strong> Providers must give one to uninsured and self-pay patients for scheduled services. If you never received one, say so in your dispute letter: a provider who skipped the estimate has a weak position on any charge you question.' });
+    }
+    if (insured && issue('denied')) {
+      items.push({ tier: 'first', title: 'File the internal appeal with your insurer', why: 'A large share of denials are reversed on the first appeal, and the insurer must give you its full reasoning. Ask your doctor\'s office for a letter of medical necessity; they do this every week.', deadline: deadlineText('f_denydate', 180, 'denial letter'), letter: 'appeal' });
+    }
+    if (LETTERS.itemized.show()) {
+      items.push({ tier: issue('wrong') && !issue('collections') ? 'first' : 'then', title: 'Get the itemized bill and put the account on hold', why: 'You cannot dispute a one-line summary. Codes expose duplicates, wrong quantities, and charges for things that never happened. Asking for a hold in writing keeps the account out of collections while you work.', deadline: 'Send now. Most offices respond within 30 days.', letter: 'itemized' });
+    }
+    if (issue('afford') && state.place !== 'ground' && state.place !== 'air') {
+      items.push({ tier: 'first', title: 'Apply for the hospital\'s financial assistance', why: (state.facility === 'forprofit' ? 'For-profit hospitals are not required to have a program, but most do, and asking costs nothing. ' : 'Nonprofit hospitals must have a written policy and cannot sue you, report you or sell the debt until they have checked whether you qualify. ') + 'Insured patients qualify too. If you want help with the application, Dollar For (dollarfor.org) does it free.', deadline: deadlineText('f_firstbill', 240, 'first bill after discharge'), letter: 'fap' });
+    }
+    if (issue('afford') && (state.place === 'ground' || state.place === 'air')) {
+      callouts.push({ cls: 'warn', html: '<strong>Ambulance companies rarely have formal charity care</strong>, but public and nonprofit services often have hardship waivers. Call and ask for "hardship" or "compassionate" billing, and ask whether they will accept what your insurer paid as payment in full.' });
+    }
+    if (issue('wrong')) {
+      items.push({ tier: 'then', title: 'Dispute the specific wrong charges', why: 'Once the itemized bill arrives, go line by line. Common finds: a room charge for the discharge day, two charges for one scan, medications billed per pill at ten times the retail price, or an "observation" charge plus an admission charge for the same hours. Add each one to the table in the letter.', deadline: 'Within 30 days of receiving the itemized bill, so the hold stays in place.', letter: 'dispute' });
+    }
+    if (insured && (issue('wrong') || issue('oon'))) {
+      callouts.push({ cls: 'good', html: '<strong>Match the bill to your Explanation of Benefits (EOB).</strong> Your insurer mails or posts one for every claim. The "patient responsibility" number on the EOB is the most you should pay an in-network provider. If the bill is higher, the provider is balance billing in violation of its contract, and your insurer\'s member services line will usually call them for you.' });
+    }
+    if (issue('afford') || issue('wrong')) {
+      items.push({ tier: 'ifneeded', title: 'Negotiate a payment plan or a reduced lump sum', why: 'Only after the disputes and assistance decision are done, so you are negotiating the real number. Hospitals routinely accept 40 to 60 percent as payment in full, and interest-free plans are standard. Get it in writing before you pay.', deadline: 'No deadline. Do not let a "prompt pay discount" expiration rush you past the steps above.', letter: 'payplan' });
+    }
+    if (issue('collections')) {
+      callouts.push({ cls: 'crit', html: '<strong>If you receive court papers, do not ignore them.</strong> A default judgment is how medical debt turns into wage garnishment. Showing up, or calling legal aid (lsc.gov) the day the papers arrive, usually ends in a dismissal or a small settlement. Also know: medical collections under $500 do not appear on credit reports, and paid ones are removed.' });
+    }
+    if (!items.length) {
+      items.push({ tier: 'then', title: 'Start with the itemized bill', why: 'Pick at least one problem above. If none fits, the itemized bill request is always the right first move.', deadline: '', letter: 'itemized' });
+    }
+    var order = { first: 0, then: 1, ifneeded: 2 };
+    items.sort(function (a, b) { return order[a.tier] - order[b.tier]; });
+    return { items: items, callouts: callouts };
+  }
+
+  var TIER_LABEL = { first: 'Do first', then: 'Then', ifneeded: 'If needed' };
+
+  function renderPlan() {
+    var p = buildPlan();
+    $('#plan_callouts').innerHTML = p.callouts.map(function (c) { return '<div class="callout ' + c.cls + '">' + c.html + '</div>'; }).join('');
+    $('#plan_list').innerHTML = p.items.map(function (it) {
+      return '<div class="plan-item ' + it.tier + '"><span class="pill">' + TIER_LABEL[it.tier] + '</span><div><h3>' + esc(it.title) + '</h3><p>' + esc(it.why) + '</p>' +
+        (it.deadline ? '<div class="deadline">' + it.deadline + '</div>' : '') +
+        '<a class="jump" href="#letter-' + it.letter + '">Open the letter</a></div></div>';
+    }).join('');
+  }
+
+  /* ---------- letters render ---------- */
+  function visibleLetters() {
+    return Object.keys(LETTERS).filter(function (k) { return LETTERS[k].show(); });
+  }
+  function renderLetters() {
+    var keys = visibleLetters();
+    var host = $('#letters_list');
+    var existing = {};
+    $$('.letter', host).forEach(function (el) { existing[el.dataset.key] = el; });
+    // remove letters no longer shown
+    Object.keys(existing).forEach(function (k) { if (keys.indexOf(k) === -1) host.removeChild(existing[k]); });
+    keys.forEach(function (k, idx) {
+      var el = existing[k];
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'letter card';
+        el.dataset.key = k;
+        el.id = 'letter-' + k;
+        el.innerHTML =
+          '<div class="letter-head"><div><h3>' + esc(LETTERS[k].title) + '</h3><div class="who">' + esc(LETTERS[k].who) + '</div></div></div>' +
+          (k === 'dispute' ? linesEditorHtml() : '') +
+          '<label class="field" style="color:inherit"><span class="hint">Letter text (edit freely)</span><textarea id="ta-' + k + '" spellcheck="true"></textarea></label>' +
+          '<div class="btn-row"><button type="button" data-copy="' + k + '">Copy letter</button><button type="button" class="quiet" data-reset="' + k + '">Reset to generated text</button><span class="edited-note" data-note="' + k + '"></span><span class="toast" data-toast="' + k + '"></span></div>';
+        host.appendChild(el);
+        var ta = $('#ta-' + k);
+        ta.addEventListener('input', function () { state.edited[k] = ta.value; save(); updateNote(k); });
+        if (k === 'dispute') wireLinesEditor(el);
+      }
+      host.appendChild(el); // keep order
+      var ta2 = $('#ta-' + k);
+      if (state.edited[k] !== undefined) { if (ta2.value !== state.edited[k]) ta2.value = state.edited[k]; }
+      else { ta2.value = LETTERS[k].text(); }
+      updateNote(k);
+    });
+  }
+  function updateNote(k) {
+    var n = $('[data-note="' + k + '"]');
+    if (n) n.textContent = state.edited[k] !== undefined ? 'You edited this letter. It will not update from the form until you reset it.' : '';
+  }
+
+  function linesEditorHtml() {
+    return '<div class="table-scroll"><table class="lines"><thead><tr><th>Charge as listed</th><th style="width:120px">Code</th><th class="amt">Amount</th><th style="width:200px">Why it is wrong</th><th class="rm"></th></tr></thead><tbody id="lines_body"></tbody></table></div>' +
+      '<div class="btn-row"><button type="button" class="ghost" id="lines_add">Add a disputed charge</button><span class="hint">Fill this in once you have the itemized bill.</span></div>';
+  }
+  function reasonOptions(sel) {
+    var labels = { dup: 'Duplicate charge', notdone: 'Never received it', qty: 'Wrong quantity', unbundle: 'Should be bundled', upcode: 'Billed at a higher level than documented', insurance: 'Insurance should have covered it', innet: 'In-network balance bill', other: 'Other' };
+    return Object.keys(labels).map(function (k) { return '<option value="' + k + '"' + (sel === k ? ' selected' : '') + '>' + labels[k] + '</option>'; }).join('');
+  }
+  function renderLines() {
+    var body = $('#lines_body');
+    if (!body) return;
+    if (!state.lines.length) state.lines.push({ desc: '', code: '', amount: '', reason: 'dup' });
+    body.innerHTML = state.lines.map(function (l, i) {
+      return '<tr data-i="' + i + '"><td><input data-f="desc" value="' + esc(l.desc || '') + '" placeholder="e.g. CT scan with contrast"></td><td><input data-f="code" value="' + esc(l.code || '') + '" placeholder="74177"></td><td class="amt"><input data-f="amount" inputmode="decimal" value="' + esc(l.amount || '') + '" placeholder="0.00"></td><td><select data-f="reason">' + reasonOptions(l.reason) + '</select></td><td class="rm"><button type="button" class="quiet x" data-rm="' + i + '" aria-label="Remove this row">x</button></td></tr>';
+    }).join('');
+  }
+  function wireLinesEditor(el) {
+    renderLines();
+    el.addEventListener('input', function (e) {
+      var t = e.target; var tr = t.closest && t.closest('tr[data-i]');
+      if (!tr || !t.dataset.f) return;
+      state.lines[+tr.dataset.i][t.dataset.f] = t.value;
+      save(); refreshLetter('dispute');
+    });
+    el.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.id === 'lines_add') { state.lines.push({ desc: '', code: '', amount: '', reason: 'dup' }); save(); renderLines(); return; }
+      if (t.dataset.rm !== undefined) { state.lines.splice(+t.dataset.rm, 1); save(); renderLines(); refreshLetter('dispute'); }
+    });
+  }
+  function refreshLetter(k) {
+    var ta = $('#ta-' + k);
+    if (ta && state.edited[k] === undefined) ta.value = LETTERS[k].text();
+  }
+
+  /* ---------- phone script ---------- */
+  function renderScript() {
+    var steps = [
+      '<strong>Open with the account number and one sentence:</strong> "I\'m calling about account ' + esc(v('f_acct', 'number')) + '. I\'m disputing this bill and I need it placed on hold while we sort it out."',
+      '<strong>Ask for the person\'s name and a reference number for the call</strong> before you say anything else. Write both in the log below.',
+      '<strong>Ask for the itemized bill with codes</strong> and the financial assistance application, sent to your address or portal. Ask for the date you should expect them.',
+      state.coverage === 'insured' ? '<strong>Ask whether the claim was filed with ' + esc(v('f_insurer', 'your insurer')) + '</strong> and whether the bill matches the patient responsibility on your EOB. If it is higher, say: "That is a balance bill. Please correct it to the EOB amount."' : '<strong>Ask whether the self-pay discount was applied</strong> and what the Medicare rate is for the same codes. Hospitals know this number. Many will accept near it.',
+      issue('oon') && state.coverage === 'insured' ? '<strong>Say the words "No Surprises Act."</strong> "This was ' + (state.place === 'er' ? 'emergency care' : 'an out-of-network provider at an in-network facility') + '. Under the No Surprises Act I only owe my in-network cost sharing. Please bill my plan and withdraw the balance."' : '<strong>Ask what happens next and when.</strong> "What is the date you will follow up by, and who do I call if I do not hear back?"',
+      issue('afford') ? '<strong>Ask directly: "Does the hospital have a charity care or financial assistance policy, and what are the income limits?"</strong> Ask for the application and a hold on the account until it is decided.' : '<strong>Ask for the hold in plain words.</strong> "Please note the account as disputed and on hold, with no collection referral, for 60 days."',
+      '<strong>Close by repeating back what they agreed to</strong>, then say you will confirm it in writing. Do that today, using the letters above.'
+    ];
+    $('#script_list').innerHTML = steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+  }
+
+  /* ---------- call log ---------- */
+  function renderLog() {
+    var host = $('#log_rows');
+    host.innerHTML = state.log.map(function (r, i) {
+      return '<div class="log-row" data-i="' + i + '"><input type="date" data-f="date" value="' + esc(r.date || '') + '"><input data-f="who" value="' + esc(r.who || '') + '" placeholder="Name, department"><textarea data-f="notes" placeholder="What they said, reference number, promised date">' + esc(r.notes || '') + '</textarea><button type="button" class="quiet x" data-rm="' + i + '" aria-label="Remove this call">x</button></div>';
+    }).join('');
+  }
+  function isoToday() { var t = today(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+  $('#log_add').addEventListener('click', function () { state.log.push({ date: isoToday(), who: '', notes: '' }); save(); renderLog(); var last = $$('.log-row input[data-f="who"]').pop(); if (last) last.focus(); });
+  $('#log_rows').addEventListener('input', function (e) {
+    var t = e.target, row = t.closest('.log-row'); if (!row || !t.dataset.f) return;
+    state.log[+row.dataset.i][t.dataset.f] = t.value; save();
+  });
+  $('#log_rows').addEventListener('click', function (e) {
+    var t = e.target; if (t.dataset.rm === undefined) return;
+    state.log.splice(+t.dataset.rm, 1); save(); renderLog();
+  });
+
+  /* ---------- copy / reset ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.dataset.copy) {
+      var k = t.dataset.copy, ta = $('#ta-' + k), toast = $('[data-toast="' + k + '"]');
+      var done = function (ok) { toast.className = 'toast' + (ok ? '' : ' bad'); toast.textContent = ok ? 'Copied. Paste it into an email or document.' : 'Copy was blocked. Select the text and press Ctrl+C or Cmd+C.'; setTimeout(function () { toast.textContent = ''; }, 4000); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { ta.focus(); ta.select(); done(false); });
+        } else { ta.focus(); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (err) {} done(ok); }
+      } catch (err) { ta.focus(); ta.select(); done(false); }
+    }
+    if (t.dataset.reset) {
+      var k2 = t.dataset.reset; delete state.edited[k2]; save(); refreshLetter(k2); updateNote(k2);
+    }
+  });
+
+  /* ---------- form wiring ---------- */
+  function syncVisibility() {
+    $('#insured_fields').classList.toggle('hidden', state.coverage !== 'insured');
+    $('#gfe_fields').classList.toggle('hidden', !(state.coverage === 'selfpay' && issue('gfe')));
+    $('#collections_fields').classList.toggle('hidden', !issue('collections'));
+    $('#afford_fields').classList.toggle('hidden', !issue('afford'));
+    // GFE only makes sense for self-pay; grey the choice otherwise
+    var gfeChoice = $('input[name="issue"][value="gfe"]').parentNode;
+    gfeChoice.style.opacity = state.coverage === 'selfpay' ? '' : '.55';
+    gfeChoice.title = state.coverage === 'selfpay' ? '' : 'Good Faith Estimates are required for uninsured and self-pay patients. Insured patients: ask your insurer for an estimate and appeal through them.';
+  }
+  function renderAll() {
+    syncVisibility(); renderPlan(); renderLetters(); renderScript();
+  }
+  function applyStateToForm() {
+    $$('input[name="coverage"]').forEach(function (r) { r.checked = r.value === state.coverage; });
+    $$('input[name="place"]').forEach(function (r) { r.checked = r.value === state.place; });
+    $$('input[name="facility"]').forEach(function (r) { r.checked = r.value === state.facility; });
+    $$('input[name="issue"]').forEach(function (c) { c.checked = issue(c.value); });
+    fieldIds.forEach(function (id) { var el = $('#' + id); if (el) el.value = state.fields[id] || ''; });
+  }
+  $('#situation').addEventListener('change', function () {
+    state.coverage = ($('input[name="coverage"]:checked') || {}).value || 'insured';
+    state.place = ($('input[name="place"]:checked') || {}).value || 'er';
+    state.facility = ($('input[name="facility"]:checked') || {}).value || 'unknown';
+    state.issues = $$('input[name="issue"]:checked').map(function (c) { return c.value; });
+    save(); renderAll();
+  });
+  $('#details').addEventListener('input', function (e) {
+    var t = e.target; if (!t.id || fieldIds.indexOf(t.id) === -1) return;
+    state.fields[t.id] = t.value; save(); renderPlan(); renderLetters(); renderScript();
+  });
+  $('#clear_all').addEventListener('click', function () {
+    var btn = this, toast = $('#clear_toast');
+    if (btn.dataset.armed !== '1') { btn.dataset.armed = '1'; btn.textContent = 'Click again to confirm erasing'; setTimeout(function () { btn.dataset.armed = ''; btn.textContent = 'Erase everything I typed'; }, 5000); return; }
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    state = { coverage: 'insured', place: 'er', issues: ['wrong'], facility: 'unknown', fields: {}, lines: [], edited: {}, log: [] };
+    btn.dataset.armed = ''; btn.textContent = 'Erase everything I typed';
+    applyStateToForm(); renderAll(); renderLog(); renderLines();
+    toast.textContent = 'Erased.'; setTimeout(function () { toast.textContent = ''; }, 3000);
+  });
+
+  load();
+  applyStateToForm();
+  renderAll();
+  renderLog();
+  renderLines();
+})();
+</script>
+</body>
+</html>
