@@ -178,6 +178,8 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Medical Bill Dispute Kit","url":"https://medical-bill-dispute-kit.vercel.app/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free, private tool that builds a plan and writes dispute, appeal, charity care and debt validation letters for a medical bill in the United States."}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="top">
@@ -187,7 +189,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
     <p class="lede">Answer a few questions about the bill. The page builds your plan in order, writes the letters, and tells you the deadlines that matter. Billing errors are common, and many hospitals have financial assistance programs that patients never hear about.</p>
     <div class="privacy" title="This page has no server. Everything stays in your browser.">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-      Nothing you type leaves this page. It is saved only in this browser.
+      Nothing you type leaves this page. It is saved only in this browser. Only an anonymous visit count and which letter type was copied are recorded, never the contents.
     </div>
   </div>
 </header>
@@ -377,7 +379,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
 <footer>
   <div class="wrap">
     <p>This kit explains general rules and writes letters from your own words. It is not legal advice and it does not know your state's extra protections, which are often stronger than the federal ones. If a bill is large, a free call to legal aid or a patient advocate is worth it.</p>
-    <p>Everything you type is stored only in this browser. Clear it with the button below, or by clearing your browser data.</p>
+    <p>Everything you type is stored only in this browser. Clear it with the button below, or by clearing your browser data. The page records an anonymous visit count and which letter type was copied, with no text, names or amounts.</p>
     <div class="btn-row"><button class="quiet" id="clear_all" type="button">Erase everything I typed</button><span class="toast" id="clear_toast"></span></div>
   </div>
 </footer>
@@ -818,6 +820,7 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
     var t = e.target;
     if (t.dataset.copy) {
       var k = t.dataset.copy, ta = $('#ta-' + k), toast = $('[data-toast="' + k + '"]');
+      try { window.va('event', { name: 'letter_copied', data: { letter: k } }); } catch (err) {}
       var done = function (ok) { toast.className = 'toast' + (ok ? '' : ' bad'); toast.textContent = ok ? 'Copied. Paste it into an email or document.' : 'Copy was blocked. Select the text and press Ctrl+C or Cmd+C.'; setTimeout(function () { toast.textContent = ''; }, 4000); };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
