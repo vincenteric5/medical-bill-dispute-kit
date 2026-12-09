@@ -1,7 +1,8 @@
 # Medical Bill Dispute Kit, STATUS
+Updated: 2026-12-09
 
 Live: https://medical-bill-dispute-kit.vercel.app (Vercel project medical-bill-dispute-kit, team jen-nevot-s-projects)
-Source: C:\Users\vince\repos\bill-helper\index.html (single file, no build)
+Source: C:\Users\vince\repos\bill-helper\index.html (single file, no build). Test rig: C:\Users\vince\repos\bill-helper\tests\ (look.js = headless functional + screenshots, st-real.js = state layer with real data, live-st.js = live site, va.js = analytics beacon probe, lint.js and merge.js = state data).
 Private artifact copy: https://claude.ai/artifact/4T7FEtHLWsqAExeeASWYfg
 
 ## Done = people helped
