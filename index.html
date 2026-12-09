@@ -427,7 +427,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
         state.facility = s.facility || state.facility;
         state.st = typeof s.st === 'string' ? s.st : '';
         state.fields = s.fields || {};
-        state.lines = Array.isArray(s.lines) ? s.lines : [];
+        state.lines = Array.isArray(s.lines) ? s.lines.filter(function (l) { return l && typeof l === 'object'; }) : [];
         state.edited = s.edited || {};
         state.log = Array.isArray(s.log) ? s.log : [];
       }
@@ -444,8 +444,12 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
   }
   function has(id) { return !!(state.fields[id] || '').trim(); }
   function issue(k) { return state.issues.indexOf(k) !== -1; }
+  function stName() { var d = stData(); return (d && d.name) || 'state'; }
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? u : ''; }
   function money(s) {
-    var n = parseFloat(String(s || '').replace(/[^0-9.]/g, ''));
+    var t = String(s || '').trim();
+    if (!/^\$?\s*\d[\d,]*(\.\d+)?$|^\$?\s*\.\d+$/.test(t)) return null;
+    var n = parseFloat(t.replace(/[^0-9.]/g, ''));
     if (isNaN(n)) return null;
     return n;
   }
@@ -504,7 +508,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
     itemized: {
       title: 'Request for an itemized bill and a hold on the account',
       who: 'To the provider or hospital billing office',
-      show: function () { return issue('wrong') || issue('oon') || issue('afford') || issue('denied') || (issue('collections') && state.coverage !== 'govt') || issue('gfe'); },
+      show: function () { return !state.issues.length || issue('wrong') || issue('oon') || issue('afford') || issue('denied') || (issue('collections') && state.coverage !== 'govt') || issue('gfe'); },
       text: function () {
         return senderBlock() + providerBlock() + reLine() +
 'To whom it may concern:\n\n' +
@@ -514,8 +518,8 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
 '3. ' + (state.coverage === 'insured' ? 'The explanation of how my insurance payment and contractual adjustments were applied to each line.\n' : 'Your self-pay or uninsured discount policy and confirmation of whether it was applied.\n') +
 '4. A copy of your Financial Assistance Policy and its plain-language summary and application form.\n\n' +
 'Please place this account on hold and do not refer it to any collection agency or report it to any credit bureau while I review these documents and while any dispute is open. I will respond within 30 days of receiving the itemized bill.\n\n' +
-(function () { var f = stOn('itemized_bill', ['required', 'on_request']); return f ? 'Under ' + (stData().name) + ' law' + stCite(f) + ', I am entitled to this itemized statement on request. ' : ''; })() +
-(function () { var f = stOn('collections_limits', ['yes']); return f ? 'I also note that ' + (stData().name) + ' law' + stCite(f) + ' limits collection activity on medical debt, and I expect this account to be handled accordingly.\n\n' : ''; })() +
+(function () { var f = stOn('itemized_bill', ['required', 'on_request']); return f ? 'Under ' + stName() + ' law' + stCite(f) + ', I am entitled to this itemized statement on request. ' : ''; })() +
+(function () { var f = stOn('collections_limits', ['yes']); return f ? 'I also note that ' + stName() + ' law' + stCite(f) + ' limits collection activity on medical debt, and I expect this account to be handled accordingly.\n\n' : ''; })() +
 'Please send the documents to the address above' + (has('f_phone') ? ' or call me at ' + state.fields.f_phone.trim() : '') + '. Thank you.' + signoff();
       }
     },
@@ -527,7 +531,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
         var lines = state.lines.filter(function (l) { return (l.desc || '').trim() || (l.code || '').trim(); });
         var list = lines.length ? lines.map(function (l, i) {
           var amt = money(l.amount);
-          return (i + 1) + '. ' + ((l.desc || '').trim() || '[description]') + (l.code ? ' (code ' + l.code.trim() + ')' : '') + (amt !== null ? ', ' + fmtMoney(amt) : '') + '\n   Reason: ' + reasonText(l.reason);
+          return (i + 1) + '. ' + ((l.desc || '').trim() || '[description]') + ((l.code || '').trim() ? ' (code ' + l.code.trim() + ')' : '') + (amt !== null ? ', ' + fmtMoney(amt) : '') + '\n   Reason: ' + reasonText(l.reason);
         }).join('\n') : '1. [Line item, code, amount]\n   Reason: [why it is wrong]';
         var total = lines.reduce(function (a, l) { var n = money(l.amount); return a + (n || 0); }, 0);
         return senderBlock() + providerBlock() + reLine('Formal billing dispute') +
@@ -568,9 +572,9 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
         var diff = (g !== null && a !== null) ? a - g : null;
         return senderBlock() + providerBlock() + reLine('Bill exceeds Good Faith Estimate') +
 'To whom it may concern:\n\n' +
-'On ' + dateOr('f_gfedate', 'date of estimate') + ' you gave me a Good Faith Estimate of ' + moneyOr('f_gfe', 'estimate amount') + ' for these services, as required for uninsured and self-pay patients under 45 CFR 149.610. The bill I received, dated ' + dateOr('f_billdate', 'date on the bill') + ', is for ' + moneyOr('f_amount', 'amount billed') + (diff !== null ? ', which is ' + fmtMoney(diff) + ' more than the estimate' : '') + '.\n\n' +
+'On ' + dateOr('f_gfedate', 'date of estimate') + ' you gave me a Good Faith Estimate of ' + moneyOr('f_gfe', 'estimate amount') + ' for these services, as required for uninsured and self-pay patients under 45 CFR 149.610. The bill I received, dated ' + dateOr('f_billdate', 'date on the bill') + ', is for ' + moneyOr('f_amount', 'amount billed') + (diff !== null && diff > 0 ? ', which is ' + fmtMoney(diff) + ' more than the estimate' : (diff !== null ? ', which does not exceed the estimate' : '')) + '.\n\n' +
 'Please adjust the bill to the estimated amount and send me a corrected statement. I did not request or agree to any additional services beyond those described in the estimate.\n\n' +
-(diff !== null && diff < 400 ? 'Although this difference is below the $400 threshold for the federal dispute process, I am asking you to honor your estimate as a matter of good faith and to document in writing why the bill differs. ' : 'If you do not adjust the bill within 14 days, I will file a Patient-Provider Dispute Resolution request with the Centers for Medicare and Medicaid Services under 45 CFR 149.620, which I am entitled to do within 120 days of the bill date because the bill exceeds the estimate by $400 or more. While that dispute is open you may not send this account to collections, and the independent reviewer\'s determination will be binding. ') +
+(diff !== null && diff <= 0 ? 'The bill does not exceed the estimate, but it does not match it either. Please explain the difference in writing and confirm the amount I owe. ' : (diff !== null && diff < 400 ? 'Although this difference is below the $400 threshold for the federal dispute process, I am asking you to honor your estimate as a matter of good faith and to document in writing why the bill differs. ' : (diff === null ? 'If the bill exceeds the estimate by $400 or more, I am entitled to file a Patient-Provider Dispute Resolution request with the Centers for Medicare and Medicaid Services under 45 CFR 149.620 within 120 days of the bill date, and I will do so if you do not adjust the bill within 14 days. ' : 'If you do not adjust the bill within 14 days, I will file a Patient-Provider Dispute Resolution request with the Centers for Medicare and Medicaid Services under 45 CFR 149.620, which I am entitled to do within 120 days of the bill date because the bill exceeds the estimate by $400 or more. While that dispute is open you may not send this account to collections, and the independent reviewer\'s determination will be binding. '))) +
 '\n\nPlease place this account on hold until this is resolved in writing.' + signoff();
       }
     },
@@ -584,7 +588,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 860px; }
         return senderBlock() + providerBlock() + reLine('Application for financial assistance') +
 'To whom it may concern:\n\n' +
 'I am writing to apply for financial assistance (charity care) for the account above, and to request that the account be placed on hold while my application is reviewed.\n\n' +
-nonprofitLine() + (function () { var f = stOn('charity_care', ['mandate', 'partial']); return f ? 'In addition, ' + stData().name + ' law' + stCite(f) + ' requires hospitals to provide free or discounted care to eligible patients' + (f.threshold ? ' (' + f.threshold + ')' : '') + '. ' : ''; })() + 'Please send me, or point me to online:\n\n' +
+nonprofitLine() + (function () { var f = stOn('charity_care', ['mandate', 'partial']); return f ? 'In addition, ' + stName() + ' law' + stCite(f) + ' requires hospitals to provide free or discounted care to eligible patients' + (f.threshold ? ' (' + f.threshold + ')' : '') + '. ' : ''; })() + 'Please send me, or point me to online:\n\n' +
 '1. Your Financial Assistance Policy and its plain-language summary.\n' +
 '2. The application form and a list of the documents you accept as proof of income.\n' +
 '3. Confirmation that the account is on hold, with no collection activity, credit reporting, or sale of the debt, until a written eligibility decision is made.\n\n' +
@@ -624,8 +628,8 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
 '3. Proof that the amount you claim, ' + moneyOr('f_amount', 'amount claimed') + ', is correct, including any interest or fees added and your legal basis for adding them.\n' +
 (state.coverage === 'insured' ? '4. Documentation that the claim was submitted to my insurer, ' + v('f_insurer', 'insurer') + ', and the resulting explanation of benefits.\n' : '4. Documentation of whether a Good Faith Estimate was issued and whether the provider\'s financial assistance policy was applied.\n') +
 '5. Your license to collect debts in my state, if one is required.\n\n' +
-(function () { var f = stOn('credit_reporting', ['ban', 'partial']); return f ? 'Note that ' + stData().name + ' law' + stCite(f) + ' restricts reporting medical debt to consumer reporting agencies. ' : ''; })() +
-(function () { var f = stOn('collections_limits', ['yes']); return f ? stData().name + ' law' + stCite(f) + ' also limits collection of medical debt, and I expect you to comply with it.\n\n' : ''; })() +
+(function () { var f = stOn('credit_reporting', ['ban', 'partial']); return f ? 'Note that ' + stName() + ' law' + stCite(f) + ' restricts reporting medical debt to consumer reporting agencies. ' : ''; })() +
+(function () { var f = stOn('collections_limits', ['yes']); return f ? stName() + ' law' + stCite(f) + ' also limits collection of medical debt, and I expect you to comply with it.\n\n' : ''; })() +
 'I am also disputing the underlying charges directly with the provider' + (issue('afford') ? ' and applying for its financial assistance program' : '') + '. If you report this debt to any credit bureau before validating it, I will file complaints with the Consumer Financial Protection Bureau and my state attorney general.\n\n' +
 'Communicate with me only in writing at the address above.' + signoff();
       }
@@ -689,7 +693,7 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
       items.push({ tier: 'first', title: 'Send the No Surprises Act notice', why: 'For emergency care, out-of-network doctors inside an in-network hospital, and air ambulance, the law caps your bill at the in-network amount. The provider has to take the rest up with your insurer, not you.', deadline: 'No deadline for you, but send it before you pay anything. Complaint line if they refuse: 1-800-985-3059.', letter: 'nsa' });
     }
     if (insured && issue('oon') && state.place === 'ground' && stOn('ground_ambulance', ['protected', 'partial'])) {
-      items.push({ tier: 'first', title: 'Send the state ground ambulance notice', why: stData().name + ' limits what a ground ambulance can bill you if your plan is state-regulated. Self-funded employer plans are outside state law, so ask HR which kind you have.', deadline: 'No deadline for you. Send it before paying anything.', letter: 'stground' });
+      items.push({ tier: 'first', title: 'Send the state ground ambulance notice', why: stName() + ' limits what a ground ambulance can bill you if your plan is state-regulated. Self-funded employer plans are outside state law, so ask HR which kind you have.', deadline: 'No deadline for you. Send it before paying anything.', letter: 'stground' });
     } else if (insured && issue('oon') && state.place === 'ground') {
       callouts.push({ cls: 'warn', html: '<strong>Ground ambulance bills are the gap in the federal law.</strong> The No Surprises Act does not cover them. A growing number of states do, usually only for state-regulated plans, so search your state name with "ground ambulance balance billing law". Also check whether the ambulance was run by a city or county, since public agencies often have hardship waivers. Ask your insurer to pay the claim at the in-network rate and request the itemized bill below.' });
     }
@@ -755,12 +759,12 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
       var conf = x.confidence === 'likely' ? ' Described by a state agency; statute not read.' : (x.confidence === 'unknown' ? ' Not confirmed.' : '');
       var pending = x.status === 'pending';
       var body = on ? esc(x.summary || '') : pending ? ('<span class="soon">Coming' + (x.effective && x.effective !== 'unknown' ? ' ' + esc(fmtIso(x.effective)) : '') + '.</span> ' + esc(x.summary || '')) : (x.status === 'none' ? 'No state law found. The federal rules above apply.' : 'We could not confirm a state rule here. The federal rules above apply.');
-      var src = (on || pending) && x.url ? '<span class="src">Source: <a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.cite || x.url) + '</a>.' + esc(conf) + '</span>' : ((on || pending) && x.cite ? '<span class="src">Source: ' + esc(x.cite) + '.' + esc(conf) + '</span>' : '');
+      var src = (on || pending) && safeUrl(x.url) ? '<span class="src">Source: <a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.cite || x.url) + '</a>.' + esc(conf) + '</span>' : ((on || pending) && x.cite ? '<span class="src">Source: ' + esc(x.cite) + '.' + esc(conf) + '</span>' : '');
       return '<div class="st-row' + (on ? ' on' : '') + '"><div class="k">' + f[1] + '</div><div class="v">' + body + src + '</div></div>';
     }).join('');
     var c = d.complaint || {};
-    var comp = c.agency ? '<div class="st-row on"><div class="k">Where to complain</div><div class="v">' + esc(c.agency) + (c.phone ? ', ' + esc(c.phone) : '') + (c.url ? '<span class="src"><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.url) + '</a></span>' : '') + '</div></div>' : '';
-    el.innerHTML = '<h3>' + esc(d.name) + ' adds these rules</h3><p class="hint">Green dot means the state gives you something the federal rules do not today. "Coming" means a law is passed but not yet in force. Checked against the cited statute or state agency page on 2026-12-09; laws change, so open the source.</p><div>' + rows + comp + '</div>';
+    var comp = c.agency ? '<div class="st-row"><div class="k">Where to complain</div><div class="v">' + esc(c.agency) + (c.phone ? ', ' + esc(c.phone) : '') + (safeUrl(c.url) ? '<span class="src"><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.url) + '</a></span>' : '') + '</div></div>' : '';
+    el.innerHTML = '<h3>' + esc(d.name || 'Your state') + ' adds these rules</h3><p class="hint">Green dot means the state gives you something the federal rules do not today. "Coming" means a law is passed but not yet in force. Checked against the cited statute or state agency page on 2026-12-09; laws change, so open the source.</p><div>' + rows + comp + '</div>';
   }
 
   function renderPlan() {
@@ -889,7 +893,7 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
       var done = function (ok) { toast.className = 'toast' + (ok ? '' : ' bad'); toast.textContent = ok ? 'Copied. Paste it into an email or document.' : 'Copy was blocked. Select the text and press Ctrl+C or Cmd+C.'; setTimeout(function () { toast.textContent = ''; }, 4000); };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { ta.focus(); ta.select(); done(false); });
+          navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { ta.focus(); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (err) {} done(ok); });
         } else { ta.focus(); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (err) {} done(ok); }
       } catch (err) { ta.focus(); ta.select(); done(false); }
     }
@@ -944,7 +948,7 @@ v('f_insurer', 'Insurance company') + '\nAppeals Department\n' + v('f_insaddr', 
     var btn = this, toast = $('#clear_toast');
     if (btn.dataset.armed !== '1') { btn.dataset.armed = '1'; btn.textContent = 'Click again to confirm erasing'; setTimeout(function () { btn.dataset.armed = ''; btn.textContent = 'Erase everything I typed'; }, 5000); return; }
     try { localStorage.removeItem(KEY); } catch (err) {}
-    state = { coverage: 'insured', place: 'er', issues: ['wrong'], facility: 'unknown', fields: {}, lines: [], edited: {}, log: [] };
+    state = { coverage: 'insured', place: 'er', issues: ['wrong'], facility: 'unknown', fields: {}, lines: [], edited: {}, log: [], st: '' };
     btn.dataset.armed = ''; btn.textContent = 'Erase everything I typed';
     applyStateToForm(); renderAll(); renderLog(); renderLines();
     toast.textContent = 'Erased.'; setTimeout(function () { toast.textContent = ''; }, 3000);

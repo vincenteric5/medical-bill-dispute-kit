@@ -7,4 +7,4 @@ const { chromium } = require('C:/Users/vince/AppData/Roaming/npm/node_modules/pl
   console.log('FL live on: ' + (await page.$$eval('.st-row.on .k', ks => ks.map(k => k.textContent).join(', '))));
   console.log('FL first source: ' + (await page.$eval('#state_block a', a => a.href)));
   console.log('ERRORS: ' + (errors.join('; ') || 'none')); await b.close();
-})();
+})().catch(function (e) { console.error(e); process.exit(1); });
